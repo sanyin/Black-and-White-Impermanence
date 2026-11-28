@@ -1,0 +1,1 @@
+`reader` reported that the exact output was `Synthetic report` followed by `\r\n`.

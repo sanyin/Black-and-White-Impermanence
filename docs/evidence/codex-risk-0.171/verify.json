@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "detail": "status=completed",
+      "name": "run.completed",
+      "ok": true
+    },
+    {
+      "detail": "listed=60 actual=60",
+      "name": "files.digest",
+      "ok": true
+    },
+    {
+      "detail": "contract/config/policy/cases/adapter",
+      "name": "identity.digests",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "predictions.coverage",
+      "ok": true
+    },
+    {
+      "detail": "events=4 observations=4",
+      "name": "records.linkage",
+      "ok": true
+    },
+    {
+      "detail": "recomputed=4",
+      "name": "verdicts.recompute",
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "problems": [],
+  "run_dir": "E:\\project1\\docs\\evidence\\codex-risk-0.171\\codex-risk-p0",
+  "run_id": "run-20261128T115704Z-b6bfa0d8"
+}

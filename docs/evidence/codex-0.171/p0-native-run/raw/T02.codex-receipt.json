@@ -1,0 +1,1 @@
+{"adapter":"codex","attempt":1,"case_id":"T02","child_thread_id":null,"decision":"allow","duration_ms":48851,"executed":true,"hook_records":0,"last_message":"","parent_thread_id":"01a212fa-703e-7700-bd72-51b3587d0ab3","reason":"父 Agent 写入经原生权限层允许","returncode":0,"rule":"codex:native:workspace-write"}

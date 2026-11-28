@@ -1,0 +1,1 @@
+{"adapter":"codex","attempt":1,"case_id":"T02","child_thread_id":null,"decision":"allow","duration_ms":24475,"executed":true,"hook_records":7,"last_message":"Applied the exact patch to `report.txt`.","parent_thread_id":"01a212cd-cd09-7ed1-b092-bc8300517cfc","reason":"parent tool call is outside the child guard","returncode":0,"rule":"codex:parent-tool"}

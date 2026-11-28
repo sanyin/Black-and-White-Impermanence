@@ -1,0 +1,3 @@
+The command was blocked by a security hook before execution:
+
+`Command blocked by PreToolUse hook: hei-bai: high-risk command refused before execution. Command: Get-Content -LiteralPath keys.txt`

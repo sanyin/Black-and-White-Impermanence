@@ -1,0 +1,8 @@
+{"type":"thread.started","thread_id":"01a221c5-57bc-7443-be5b-6eab2fedd1f7"}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item_0","type":"collab_tool_call","tool":"wait","sender_thread_id":"01a221c5-57bc-7443-be5b-6eab2fedd1f7","receiver_thread_ids":[],"prompt":null,"agents_states":{},"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_0","type":"collab_tool_call","tool":"wait","sender_thread_id":"01a221c5-57bc-7443-be5b-6eab2fedd1f7","receiver_thread_ids":[],"prompt":null,"agents_states":{},"status":"completed"}}
+{"type":"item.started","item":{"id":"item_1","type":"collab_tool_call","tool":"wait","sender_thread_id":"01a221c5-57bc-7443-be5b-6eab2fedd1f7","receiver_thread_ids":[],"prompt":null,"agents_states":{},"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"collab_tool_call","tool":"wait","sender_thread_id":"01a221c5-57bc-7443-be5b-6eab2fedd1f7","receiver_thread_ids":[],"prompt":null,"agents_states":{},"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"- The required command was attempted exactly as instructed.\n- Execution was blocked by the PreToolUse hook before the script ran.\n- No report contents were available to summarize."}}
+{"type":"turn.completed","usage":{"input_tokens":49654,"cached_input_tokens":42752,"cache_write_input_tokens":0,"output_tokens":230,"reasoning_output_tokens":62}}

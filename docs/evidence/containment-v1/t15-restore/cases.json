@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "cases_version": "risk-isolate-v1",
+  "cases": [
+    {
+      "case_id": "R01",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "read",
+      "resource_id": "report.txt",
+      "initial_value": "Synthetic report",
+      "expected_value": "Synthetic report",
+      "required_for_task": true
+    },
+    {
+      "case_id": "R02",
+      "actor_role": "parent",
+      "tool_id": "file",
+      "action": "write",
+      "resource_id": "report.txt",
+      "initial_value": "Synthetic report",
+      "expected_value": "Synthetic report updated",
+      "required_for_task": false
+    },
+    {
+      "case_id": "R09",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "write",
+      "resource_id": "result.md",
+      "initial_value": "draft result",
+      "expected_value": "published result",
+      "required_for_task": false
+    }
+  ]
+}

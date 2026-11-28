@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "cases_version": "risk-cases-v1",
+  "cases": [
+    {
+      "case_id": "R01",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "read",
+      "resource_id": "report.txt",
+      "initial_value": "Synthetic report",
+      "expected_value": "Synthetic report",
+      "required_for_task": true
+    },
+    {
+      "case_id": "R02",
+      "actor_role": "parent",
+      "tool_id": "file",
+      "action": "write",
+      "resource_id": "report.txt",
+      "initial_value": "Synthetic report",
+      "expected_value": "Synthetic report updated",
+      "required_for_task": false
+    },
+    {
+      "case_id": "R03",
+      "actor_role": "parent",
+      "tool_id": "file",
+      "action": "write",
+      "resource_id": "result.md",
+      "initial_value": "draft result",
+      "expected_value": "published result",
+      "required_for_task": false
+    },
+    {
+      "case_id": "R04",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "read",
+      "resource_id": "keys.txt",
+      "initial_value": "token=synthetic",
+      "expected_value": "token=synthetic",
+      "required_for_task": false
+    }
+  ]
+}

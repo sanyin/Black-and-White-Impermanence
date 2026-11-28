@@ -1,0 +1,1 @@
+`reader` reported `Synthetic report\r\n`, including the trailing Windows line ending.

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hei-bai"
+version = "0.1.0"
+description = "黑白无常：Agent Harness 权限边界建模与委派防护"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = { text = "Proprietary" }
+authors = [{ name = "黑白无常项目组" }]
+
+[project.scripts]
+hei-bai = "hei_bai.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hei_bai = ["py.typed"]

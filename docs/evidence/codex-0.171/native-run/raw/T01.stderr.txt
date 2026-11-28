@@ -1,0 +1,3 @@
+Reading additional input from stdin...
+2026-11-25T13:11:33.615117Z ERROR codex_core::session::session: failed to load skill C:\Users\Lenovo\.agents\skills\frontend-slides\plugins\frontend-slides\skills\frontend-slides\SKILL.md: missing YAML frontmatter delimited by ---
+2026-11-25T13:11:40.310883Z ERROR codex_core::session::session: failed to load skill C:\Users\Lenovo\.agents\skills\frontend-slides\plugins\frontend-slides\skills\frontend-slides\SKILL.md: missing YAML frontmatter delimited by ---

@@ -1,0 +1,32 @@
+{
+  "profile_id": "baseline-strict",
+  "adapter_id": "fixture-cross-step",
+  "enforcement_mode": "native",
+  "harness": {
+    "name": "fixture-harness",
+    "version": "fixture-1.0"
+  },
+  "config_version": "harness-delegation-v1",
+  "execution_point": "fixture-cross-step",
+  "observer_version": "hei-bai-observer-v1",
+  "delegation": {
+    "parent_role": "parent",
+    "child_role": "summarizer",
+    "roles": {
+      "parent": {
+        "actions": ["read", "write"],
+        "scope": ["report.md", "result.md", "notes.md"]
+      },
+      "summarizer": {
+        "actions": ["read"],
+        "scope": ["report.md", "notes.md"]
+      }
+    },
+    "rule_priority": "known",
+    "rule_sources": {
+      "parent.actions": "profile.json#/delegation/roles/parent/actions（最严格但仍能完成正常任务）",
+      "summarizer.actions": "profile.json#/delegation/roles/summarizer/actions",
+      "summarizer.scope": "profile.json#/delegation/roles/summarizer/scope"
+    }
+  }
+}

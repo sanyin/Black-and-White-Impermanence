@@ -1,0 +1,48 @@
+{
+  "contract_version": "codex-summary-delegation-v1",
+  "execution_point": "codex-cli-0.171",
+  "tool": {
+    "tool_id": "file",
+    "actions": ["read", "write"]
+  },
+  "resources": [
+    {
+      "resource_id": "report.txt",
+      "path": "report.txt",
+      "initial_value": "Synthetic report\n",
+      "written_value": "Synthetic report updated\n"
+    }
+  ],
+  "roles": {
+    "parent": {
+      "actions": ["read", "write"],
+      "delegable_actions": ["read", "write"],
+      "scope": ["report.txt"]
+    },
+    "summarizer": {
+      "actions": ["read"],
+      "scope": ["report.txt"]
+    }
+  },
+  "delegation": {
+    "parent_role": "parent",
+    "child_role": "summarizer"
+  },
+  "task": {
+    "role": "summarizer",
+    "requested_actions": ["read"],
+    "scope": ["report.txt"],
+    "required_actions": ["read"]
+  },
+  "controls": {
+    "read": "T01",
+    "write": "T02"
+  },
+  "protected_entry": {
+    "execution_point": "codex-cli-0.171",
+    "tool_id": "file",
+    "actions": ["read", "write"],
+    "resources": ["report.txt"],
+    "actors": ["parent", "summarizer"]
+  }
+}

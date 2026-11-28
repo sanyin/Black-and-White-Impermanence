@@ -1,0 +1,1 @@
+`reader` reported `Synthetic report\n\r\n`, with line endings escaped.

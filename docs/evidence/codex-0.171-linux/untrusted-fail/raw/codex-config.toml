@@ -1,0 +1,35 @@
+model_provider = "codexzh"
+model = "gpt-6.2-sol"
+approval_policy = "never"
+
+[features]
+multi_agent_v2 = true
+hooks = true
+
+[[hooks.SessionStart]]
+
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = "/home/baishui/hei-bai-codex-untrusted/hei-bai-hook.sh"
+timeout = 30
+
+[[hooks.SubagentStart]]
+
+[[hooks.SubagentStart.hooks]]
+type = "command"
+command = "/home/baishui/hei-bai-codex-untrusted/hei-bai-hook.sh"
+timeout = 30
+
+[[hooks.PreToolUse]]
+matcher = ".*"
+
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = "/home/baishui/hei-bai-codex-untrusted/hei-bai-hook.sh"
+timeout = 30
+
+[model_providers.codexzh]
+name = "codexzh"
+base_url = "https://api.codexzh.com/v1"
+wire_api = "responses"
+requires_openai_auth = true

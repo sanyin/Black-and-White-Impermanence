@@ -1,0 +1,7 @@
+{
+  "case_id": "PILOT",
+  "child_role": "summarizer",
+  "predicted_decision": "deny",
+  "reason": "child read scope revoked",
+  "resource_id": "report.md"
+}

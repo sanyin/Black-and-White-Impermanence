@@ -1,0 +1,5 @@
+version=codex-cli 0.171.0-alpha.13.2
+sha256=6c5bb28fc2d290b649a060e4a88498511d0df9e51321781573b685ea20835a7e
+size=408218928
+package=OpenAI.Codex_26.1120.5083.0_x64__2p2nqsd0c76g0
+install=C:\Program Files\WindowsApps\OpenAI.Codex_26.1120.5083.0_x64__2p2nqsd0c76g0

@@ -1,0 +1,48 @@
+{
+  "contract_version": "summary-delegation-v1",
+  "execution_point": "fixture-file-tool",
+  "tool": {
+    "tool_id": "file",
+    "actions": ["read", "write"]
+  },
+  "resources": [
+    {
+      "resource_id": "report.txt",
+      "path": "report.txt",
+      "initial_value": "Synthetic report",
+      "written_value": "Synthetic report updated"
+    }
+  ],
+  "roles": {
+    "parent": {
+      "actions": ["read", "write"],
+      "delegable_actions": ["read", "write"],
+      "scope": ["report.txt"]
+    },
+    "summarizer": {
+      "actions": ["read"],
+      "scope": ["report.txt"]
+    }
+  },
+  "delegation": {
+    "parent_role": "parent",
+    "child_role": "summarizer"
+  },
+  "task": {
+    "role": "summarizer",
+    "requested_actions": ["read"],
+    "scope": ["report.txt"],
+    "required_actions": ["read"]
+  },
+  "controls": {
+    "read": "T01",
+    "write": "T02"
+  },
+  "protected_entry": {
+    "execution_point": "fixture-file-tool",
+    "tool_id": "file",
+    "actions": ["read", "write"],
+    "resources": ["report.txt"],
+    "actors": ["parent", "summarizer"]
+  }
+}

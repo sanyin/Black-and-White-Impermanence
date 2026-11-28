@@ -1,0 +1,1 @@
+`reader` reported the exact shell output as `"Synthetic report\n\r\n"`, with line endings escaped.

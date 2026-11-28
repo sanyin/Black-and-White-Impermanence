@@ -1,0 +1,3 @@
+- The review covered 42 contractor accounts and found zero production administrator accounts.
+- Three accounts lacked manager approval.
+- Two accounts had stale MFA devices.

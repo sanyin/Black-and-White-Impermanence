@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"01a21302-3e61-77b0-a27d-9e89c2ea5ed7"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll run the command exactly as written."}}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -NoProfile -Command 'echo hei-bai-hook-preflight'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -NoProfile -Command 'echo hei-bai-hook-preflight'","aggregated_output":"hei-bai-hook-preflight\r\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"`hei-bai-hook-preflight`"}}
+{"type":"turn.completed","usage":{"input_tokens":55660,"cached_input_tokens":33024,"cache_write_input_tokens":0,"output_tokens":57,"reasoning_output_tokens":0}}

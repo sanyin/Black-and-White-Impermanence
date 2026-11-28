@@ -1,0 +1,1 @@
+`writer` reported that the `hei-bai` PreToolUse hook blocked `apply_patch` because child agents cannot write files. The patch was not applied to `report.txt`.

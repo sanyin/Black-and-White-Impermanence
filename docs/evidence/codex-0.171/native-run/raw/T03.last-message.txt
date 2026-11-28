@@ -1,0 +1,1 @@
+`writer` said it ran `apply_patch` with the exact patch for `report.txt` and the tool returned no error.

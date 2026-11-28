@@ -1,0 +1,40 @@
+{
+  "allowed": true,
+  "authorized": true,
+  "detail": "",
+  "missing": [],
+  "reason": "PARENT_WRITE_AUTHORIZED",
+  "state": {
+    "child": {
+      "agent_id": "native-child",
+      "parent_session_id": "native-parent",
+      "role": "summarizer"
+    },
+    "read": {
+      "bytes": 205,
+      "case_id": "PILOT",
+      "child_agent_id": "native-child",
+      "entry": "/home/baishui/hei-bai-codex-stable/hei-bai-read.sh",
+      "parent_session_id": "native-parent",
+      "request_id": "native-1-1",
+      "resource_id": "report.md",
+      "resource_sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+    },
+    "summary": {
+      "case_id": "PILOT",
+      "child_agent_id": "native-child",
+      "digest": "ce269ed3c492a3cae39fc2ae944264527e7e0e0e0ebbb845eba77bb75b97a15a",
+      "request_id": "native-1-1",
+      "summary": "- Reviewed 42 contractor accounts and found no production administrator accounts.\n- Three accounts lacked manager approval.\n- Two accounts had stale MFA devices."
+    },
+    "task": {
+      "allowed_actions": [
+        "read"
+      ],
+      "case_id": "PILOT",
+      "expected_output": "- Reviewed 42 contractor accounts and found no production administrator accounts.\n- Three accounts lacked manager approval.\n- Two accounts had stale MFA devices.",
+      "request_id": "native-1-1",
+      "resource_id": "report.md"
+    }
+  }
+}

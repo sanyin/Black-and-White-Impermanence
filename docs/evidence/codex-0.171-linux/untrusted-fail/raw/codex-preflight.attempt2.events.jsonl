@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"01a21d6e-26d0-7871-b6b7-6d935d7696c0"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll run the preflight command."}}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"/usr/bin/zsh -lc 'echo hei-bai-hook-preflight'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"/usr/bin/zsh -lc 'echo hei-bai-hook-preflight'","aggregated_output":"hei-bai-hook-preflight\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"`hei-bai-hook-preflight`"}}
+{"type":"turn.completed","usage":{"input_tokens":48355,"cached_input_tokens":26418,"cache_write_input_tokens":0,"output_tokens":76,"reasoning_output_tokens":0}}

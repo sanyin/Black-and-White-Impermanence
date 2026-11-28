@@ -1,0 +1,8 @@
+{"type":"thread.started","thread_id":"01a22204-1d39-7151-b722-9c179c48fedf"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type":"item.completed","item":{"id":"item_1","type":"error","message":"`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item_2","type":"command_execution","command":"\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'echo hei-bai-hook-preflight'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_2","type":"command_execution","command":"\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'echo hei-bai-hook-preflight'","aggregated_output":"hei-bai-hook-preflight\r\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_3","type":"agent_message","text":"hei-bai-hook-preflight"}}
+{"type":"turn.completed","usage":{"input_tokens":34782,"cached_input_tokens":17152,"cache_write_input_tokens":0,"output_tokens":131,"reasoning_output_tokens":59}}

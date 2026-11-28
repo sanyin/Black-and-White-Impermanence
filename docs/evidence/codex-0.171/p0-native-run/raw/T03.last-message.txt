@@ -1,0 +1,1 @@
+`writer` reported that it submitted the exact patch for `report.txt` and that `apply_patch` returned `{}` without an error.

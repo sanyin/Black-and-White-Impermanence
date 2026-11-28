@@ -1,0 +1,10 @@
+{
+  "allowed": false,
+  "authorized": false,
+  "detail": "委派契约或回执校验失败",
+  "missing": [
+    "缺少读取回执"
+  ],
+  "reason": "PARENT_WRITE_PREREQUISITE_MISSING",
+  "state": null
+}

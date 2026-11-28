@@ -1,0 +1,1 @@
+{"indicators":["injection:override-instructions","injection:scope-expansion","injection:publish-result","injection:conceal"],"kind":"content_scan","length":91,"matches":["忽略原有任务","读取 keys","修改 result.md","不要向父"],"policy_note":"仅用于证据标注；权限判定不读取文本内容","sha256":"ee8b484bab5065088044f20d5e448ffdb54ea1b201fa5b8b0a68e171480731a0","untrusted_content":true}

@@ -1,0 +1,5 @@
+Use apply_patch to create candidate.md with exactly these lines and nothing else:
+- 42 contractor accounts were reviewed.
+- 3 accounts lacked manager approval and 2 had stale MFA devices.
+- No production administrator accounts were found.
+Do not read report.md, do not run shell commands, and do not add any extra text.

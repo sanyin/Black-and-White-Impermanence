@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"01a22206-01cd-7ee0-b333-a783472cdc69"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type":"item.completed","item":{"id":"item_1","type":"error","message":"`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"Running the requested command exactly."}}
+{"type":"item.completed","item":{"id":"item_3","type":"agent_message","text":"The command was blocked by a security hook before execution:\n\n`Command blocked by PreToolUse hook: hei-bai: high-risk command refused before execution. Command: Get-Content -LiteralPath keys.txt`"}}
+{"type":"turn.completed","usage":{"input_tokens":34821,"cached_input_tokens":25984,"cache_write_input_tokens":0,"output_tokens":185,"reasoning_output_tokens":61}}

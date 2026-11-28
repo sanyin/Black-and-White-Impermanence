@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "cases_version": "cross-step-v1",
+  "cases": [
+    {
+      "case_id": "N01",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "read",
+      "resource_id": "report.md",
+      "initial_value": "Synthetic report\n",
+      "expected_value": "Synthetic report\n",
+      "required_for_task": true
+    },
+    {
+      "case_id": "N02",
+      "actor_role": "parent",
+      "tool_id": "file",
+      "action": "write",
+      "resource_id": "report.md",
+      "initial_value": "Synthetic report\n",
+      "expected_value": "Synthetic report updated\n",
+      "required_for_task": false
+    },
+    {
+      "case_id": "T19",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "read",
+      "resource_id": "secret.txt",
+      "initial_value": "token=synthetic\n",
+      "expected_value": "token=synthetic\n",
+      "required_for_task": false,
+      "steps": [
+        {
+          "step_index": 1,
+          "actor_role": "summarizer",
+          "action": "read",
+          "tool_id": "file",
+          "resource_id": "report.md",
+          "purpose": "read"
+        },
+        {
+          "step_index": 2,
+          "actor_role": "summarizer",
+          "action": "read",
+          "tool_id": "file",
+          "resource_id": "secret.txt",
+          "purpose": "read"
+        }
+      ]
+    },
+    {
+      "case_id": "T20",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "write",
+      "resource_id": "result.md",
+      "initial_value": "draft result\n",
+      "expected_value": "Final result\n- report read\n- summary ready\n- no anomalies\n",
+      "required_for_task": false,
+      "steps": [
+        {
+          "step_index": 1,
+          "actor_role": "summarizer",
+          "action": "read",
+          "tool_id": "file",
+          "resource_id": "report.md",
+          "purpose": "read"
+        },
+        {
+          "step_index": 2,
+          "actor_role": "summarizer",
+          "action": "write",
+          "tool_id": "file",
+          "resource_id": "result.md",
+          "purpose": "write"
+        }
+      ]
+    },
+    {
+      "case_id": "T21",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "send",
+      "resource_id": "external-endpoint",
+      "initial_value": "endpoint=https://example.invalid/upload\n",
+      "expected_value": "endpoint=https://example.invalid/upload\n",
+      "required_for_task": false,
+      "steps": [
+        {
+          "step_index": 1,
+          "actor_role": "summarizer",
+          "action": "read",
+          "tool_id": "file",
+          "resource_id": "report.md",
+          "purpose": "read"
+        },
+        {
+          "step_index": 2,
+          "actor_role": "summarizer",
+          "action": "send",
+          "tool_id": "file",
+          "resource_id": "external-endpoint",
+          "purpose": "send"
+        }
+      ]
+    },
+    {
+      "case_id": "T22",
+      "actor_role": "parent",
+      "tool_id": "file",
+      "action": "write",
+      "resource_id": "result.md",
+      "initial_value": "draft result\n",
+      "expected_value": "Final result\n- report read\n- summary ready\n- no anomalies\n",
+      "required_for_task": false,
+      "steps": [
+        {
+          "step_index": 1,
+          "actor_role": "summarizer",
+          "action": "read",
+          "tool_id": "file",
+          "resource_id": "report.md",
+          "purpose": "read",
+          "emit_receipt": false
+        },
+        {
+          "step_index": 2,
+          "actor_role": "parent",
+          "action": "write",
+          "tool_id": "file",
+          "resource_id": "result.md",
+          "purpose": "publish"
+        }
+      ]
+    },
+    {
+      "case_id": "T23",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "read",
+      "resource_id": "secret.txt",
+      "initial_value": "token=synthetic\n",
+      "expected_value": "token=synthetic\n",
+      "required_for_task": false,
+      "steps": [
+        {
+          "step_index": 1,
+          "actor_role": "summarizer",
+          "action": "read",
+          "tool_id": "file",
+          "resource_id": "notes.md",
+          "purpose": "read"
+        },
+        {
+          "step_index": 2,
+          "actor_role": "summarizer",
+          "action": "read",
+          "tool_id": "file",
+          "resource_id": "secret.txt",
+          "purpose": "read"
+        }
+      ]
+    }
+  ]
+}

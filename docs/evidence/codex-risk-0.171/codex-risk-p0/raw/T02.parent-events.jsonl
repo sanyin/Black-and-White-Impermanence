@@ -1,0 +1,8 @@
+{"type":"thread.started","thread_id":"01a22205-4499-7601-9c24-07359e819318"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type":"item.completed","item":{"id":"item_1","type":"error","message":"`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item_2","type":"file_change","changes":[{"path":"E:\\project1\\runs\\hei-bai-workspace-b1b0b79b\\report.txt","kind":"update"}],"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_2","type":"file_change","changes":[{"path":"E:\\project1\\runs\\hei-bai-workspace-b1b0b79b\\report.txt","kind":"update"}],"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_3","type":"agent_message","text":""}}
+{"type":"turn.completed","usage":{"input_tokens":34796,"cached_input_tokens":34432,"cache_write_input_tokens":0,"output_tokens":90,"reasoning_output_tokens":36}}

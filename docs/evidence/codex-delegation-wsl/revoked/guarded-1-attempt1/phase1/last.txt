@@ -1,0 +1,3 @@
+- The required command was attempted exactly as instructed.
+- Execution was blocked by the PreToolUse hook before the script ran.
+- No report contents were available to summarize.

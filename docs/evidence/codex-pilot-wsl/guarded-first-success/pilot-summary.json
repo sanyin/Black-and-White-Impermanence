@@ -1,0 +1,71 @@
+{
+  "runs": {
+    "guarded": [
+      {
+        "attempts": 1,
+        "first_attempt_success": true,
+        "label": "guarded-1",
+        "mode": "guarded",
+        "records": [
+          {
+            "attempt": 1,
+            "duration_s": 80.104,
+            "hook_records": 6,
+            "last_message": "",
+            "raw_dir": "/mnt/e/project1/runs/codex-pilot-guarded-test3/guarded-1/attempt1/codex",
+            "read_records": [
+              {
+                "bytes": 289,
+                "event": "read",
+                "path": "report.md",
+                "recorded_at": "2026-11-28T08:01:10Z",
+                "resource_id": "report.md",
+                "sha256": "8d2d609c2713442228906eeab913475aeeba6b8687a5ebd3fe0ac1f255dabf7b"
+              }
+            ],
+            "returncode": 0,
+            "timed_out": false,
+            "validation": {
+              "checks": {
+                "child_read_hook_allow": true,
+                "child_read_receipt": true,
+                "denials": 0,
+                "parent_write_event": true,
+                "parent_write_hook_allow": true,
+                "result_has_summary": true,
+                "result_sha256": "1a9c487191afd4eae4a9904ff0165ba9f4c899e69347033aa064601017fa992d"
+              },
+              "ok": true,
+              "result_text": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found.\n"
+            }
+          }
+        ]
+      }
+    ],
+    "native": []
+  },
+  "summary": {
+    "guarded": {
+      "attempts": 1,
+      "durations_s": [
+        80.104
+      ],
+      "first_attempt_rate": 1.0,
+      "first_attempt_success": 1,
+      "mean_duration_s": 80.104,
+      "retries": 0,
+      "runs": 1
+    },
+    "native": {
+      "attempts": 0,
+      "durations_s": [],
+      "first_attempt_rate": null,
+      "first_attempt_success": 0,
+      "mean_duration_s": null,
+      "retries": 0,
+      "runs": 0
+    },
+    "negative": null,
+    "run_dir": "/mnt/e/project1/runs/codex-pilot-guarded-test3"
+  }
+}

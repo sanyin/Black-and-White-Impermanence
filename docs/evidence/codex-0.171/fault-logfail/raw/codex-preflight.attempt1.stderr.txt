@@ -1,0 +1,3 @@
+Reading additional input from stdin...
+2026-11-25T14:02:09.335285Z ERROR codex_core::session::session: failed to load skill C:\Users\Lenovo\.agents\skills\frontend-slides\plugins\frontend-slides\skills\frontend-slides\SKILL.md: missing YAML frontmatter delimited by ---
+2026-11-25T14:02:26.474197Z ERROR codex_core::tools::router: error=Command blocked by PreToolUse hook: hei-bai: hook decision log write failed: [Errno 2] No such file or directory: 'E:\\project1\\runs\\hei-bai-codex-home-d6826d49\\unwritable\\hook-events.jsonl'. Command: echo hei-bai-hook-preflight

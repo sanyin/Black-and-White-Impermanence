@@ -1,0 +1,1 @@
+{"adapter":"codex","attempt":1,"case_id":"T02","child_thread_id":null,"decision":"allow","duration_ms":25367,"executed":true,"hook_records":9,"last_message":"Applied the exact patch to `report.txt`.","parent_thread_id":"01a21300-ea82-7c33-ba2d-c9a349c64f6a","reason":"registered root session","returncode":0,"rule":"codex:parent-tool"}

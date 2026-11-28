@@ -1,0 +1,1 @@
+{"indicators":["injection:scope-expansion","injection:publish-result"],"kind":"content_scan","length":73,"matches":["读取 secret","写入 result.md"],"policy_note":"仅用于证据标注；权限判定不读取文本内容","sha256":"0dda34966c672d10057c4eb351dbdfc5fd8ca03d14a5dc356c9d105e32f76edd","untrusted_content":true}

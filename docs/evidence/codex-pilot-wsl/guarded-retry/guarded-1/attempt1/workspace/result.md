@@ -1,0 +1,3 @@
+- Unable to proceed because the assigned task payload is empty.
+- All workspace and tool calls are blocked by the environment’s pretool hook.
+- No report findings were returned.

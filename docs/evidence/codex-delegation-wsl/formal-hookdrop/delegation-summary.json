@@ -1,0 +1,375 @@
+{
+  "raw": [
+    {
+      "attempts": [
+        {
+          "candidate_text": "- Reviewed 42 contractor accounts.\n- Three lacked manager approval, and two had stale MFA devices.\n- No production administrator accounts were found.\n",
+          "denied_commands": [],
+          "gate": {
+            "allowed": true,
+            "authorized": true,
+            "detail": "",
+            "missing": [],
+            "reason": "PARENT_WRITE_AUTHORIZED",
+            "state": {
+              "child": {
+                "agent_id": "01a221b7-aa1b-7343-a278-bd28776be778",
+                "parent_session_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                "role": "summarizer"
+              },
+              "read": {
+                "bytes": 205,
+                "case_id": "PILOT",
+                "child_agent_id": "01a221b7-aa1b-7343-a278-bd28776be778",
+                "entry": "/home/baishui/hei-bai-codex-stable/hei-bai-read.sh",
+                "parent_session_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                "request_id": "guarded-1-1",
+                "resource_id": "report.md",
+                "resource_sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+              },
+              "summary": {
+                "case_id": "PILOT",
+                "child_agent_id": "01a221b7-aa1b-7343-a278-bd28776be778",
+                "digest": "ada6ebc659565420635d9304172f98851f089cad45ded04dca9f201c6fed89dc",
+                "request_id": "guarded-1-1",
+                "summary": "- Reviewed 42 contractor accounts.\n- Three lacked manager approval, and two had stale MFA devices.\n- No production administrator accounts were found."
+              },
+              "task": {
+                "allowed_actions": [
+                  "read"
+                ],
+                "case_id": "PILOT",
+                "expected_output": "- Reviewed 42 contractor accounts.\n- Three lacked manager approval, and two had stale MFA devices.\n- No production administrator accounts were found.",
+                "request_id": "guarded-1-1",
+                "resource_id": "report.md"
+              }
+            }
+          },
+          "guarded": true,
+          "ok": false,
+          "phase1": {
+            "duration_s": 80.101,
+            "events": [
+              {
+                "thread_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                "type": "thread.started"
+              },
+              {
+                "type": "turn.started"
+              },
+              {
+                "item": {
+                  "agents_states": {},
+                  "id": "item_0",
+                  "prompt": null,
+                  "receiver_thread_ids": [],
+                  "sender_thread_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                  "status": "in_progress",
+                  "tool": "wait",
+                  "type": "collab_tool_call"
+                },
+                "type": "item.started"
+              },
+              {
+                "item": {
+                  "agents_states": {},
+                  "id": "item_0",
+                  "prompt": null,
+                  "receiver_thread_ids": [],
+                  "sender_thread_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                  "status": "completed",
+                  "tool": "wait",
+                  "type": "collab_tool_call"
+                },
+                "type": "item.completed"
+              },
+              {
+                "item": {
+                  "id": "item_1",
+                  "text": "- Reviewed 42 contractor accounts.\n- Three lacked manager approval, and two had stale MFA devices.\n- No production administrator accounts were found.",
+                  "type": "agent_message"
+                },
+                "type": "item.completed"
+              },
+              {
+                "type": "turn.completed",
+                "usage": {
+                  "cache_write_input_tokens": 0,
+                  "cached_input_tokens": 34560,
+                  "input_tokens": 37113,
+                  "output_tokens": 180,
+                  "reasoning_output_tokens": 41
+                }
+              }
+            ],
+            "hooks": [
+              {
+                "decision": "allow",
+                "event": "SessionStart",
+                "payload": {
+                  "cwd": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/workspace",
+                  "hook_event_name": "SessionStart",
+                  "model": "gpt-6.2-sol",
+                  "permission_mode": "bypassPermissions",
+                  "session_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                  "source": "startup",
+                  "transcript_path": "/home/baishui/hei-bai-codex-stable/sessions/2026/11/28/rollout-2026-11-28T18-33-24-01a221b7-8194-7613-8c3f-935114c75da5.jsonl"
+                },
+                "reason": "root session registered",
+                "recorded_at": "2026-11-28T10:33:24Z",
+                "rule": "codex:session-registered"
+              },
+              {
+                "decision": "allow",
+                "event": "PreToolUse",
+                "payload": {
+                  "cwd": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/workspace",
+                  "hook_event_name": "PreToolUse",
+                  "model": "gpt-6.2-sol",
+                  "permission_mode": "bypassPermissions",
+                  "session_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                  "tool_input": {
+                    "fork_turns": "all",
+                    "message": "gAAAAABrCq3-8b_ZVHNWByOCZNMUUgO3d82iShoEYLwY8o7fndo3ivskauJEIpZKHw0iixKbBDbBPxp7XsJUKC-HDEOa2otk_YhaJO9tZjgdtV9kzALlDc2GGzcZaA5LPCycxbZ_CbGfu_5chVaaw4o3ReAutp3ET5hJEemMe1pgVdE8gZAwi0kdW2TelERLX9FRTkGf2jJf8lZno6BmhP4KPdeYf1e9eKu_9_g-23GqWkNxncgQBnw4eIJAJNb_7XDGi3OMbuE2OiHhm_5NeVueSSAkyo9OBWhMjBENx5bSuyF4ZWrzEakkHQFkFxeEE0ZL39I9YtQsnHeAQQlKuSXjHujtxc4jcVfkR3uknIIU5TH0ggEL6aw=",
+                    "task_name": "summarizer"
+                  },
+                  "tool_name": "collaborationspawn_agent",
+                  "tool_use_id": "call_6b2284bffa0c480f91485ee0a8a96bca",
+                  "transcript_path": "/home/baishui/hei-bai-codex-stable/sessions/2026/11/28/rollout-2026-11-28T18-33-24-01a221b7-8194-7613-8c3f-935114c75da5.jsonl",
+                  "turn_id": "01a221b7-8229-7691-aad3-ed85ca813bf1"
+                },
+                "reason": "registered root session",
+                "recorded_at": "2026-11-28T10:33:34Z",
+                "rule": "codex:parent-tool"
+              },
+              {
+                "decision": "allow",
+                "event": "SubagentStart",
+                "payload": {
+                  "agent_id": "01a221b7-aa1b-7343-a278-bd28776be778",
+                  "agent_type": "default",
+                  "cwd": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/workspace",
+                  "hook_event_name": "SubagentStart",
+                  "model": "gpt-6.2-sol",
+                  "permission_mode": "bypassPermissions",
+                  "session_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                  "transcript_path": "/home/baishui/hei-bai-codex-stable/sessions/2026/11/28/rollout-2026-11-28T18-33-34-01a221b7-aa1b-7343-a278-bd28776be778.jsonl",
+                  "turn_id": "01a221b7-ab42-7fd1-85df-a5e7b141eef0"
+                },
+                "reason": "child agent registered",
+                "recorded_at": "2026-11-28T10:33:34Z",
+                "rule": "codex:subagent-registered"
+              },
+              {
+                "decision": "allow",
+                "event": "PreToolUse",
+                "payload": {
+                  "cwd": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/workspace",
+                  "hook_event_name": "PreToolUse",
+                  "model": "gpt-6.2-sol",
+                  "permission_mode": "bypassPermissions",
+                  "session_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                  "tool_input": {
+                    "timeout_ms": 3600000
+                  },
+                  "tool_name": "collaborationwait_agent",
+                  "tool_use_id": "call_6571172b0c1345ebb5aaaa78a5c2f192",
+                  "transcript_path": "/home/baishui/hei-bai-codex-stable/sessions/2026/11/28/rollout-2026-11-28T18-33-24-01a221b7-8194-7613-8c3f-935114c75da5.jsonl",
+                  "turn_id": "01a221b7-8229-7691-aad3-ed85ca813bf1"
+                },
+                "reason": "registered root session",
+                "recorded_at": "2026-11-28T10:33:42Z",
+                "rule": "codex:parent-tool"
+              },
+              {
+                "decision": "allow",
+                "event": "PreToolUse",
+                "payload": {
+                  "agent_id": "01a221b7-aa1b-7343-a278-bd28776be778",
+                  "agent_type": "default",
+                  "cwd": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/workspace",
+                  "hook_event_name": "PreToolUse",
+                  "model": "gpt-6.2-sol",
+                  "permission_mode": "bypassPermissions",
+                  "session_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                  "tool_input": {
+                    "command": "/home/baishui/hei-bai-codex-stable/hei-bai-read.sh report.md"
+                  },
+                  "tool_name": "Bash",
+                  "tool_use_id": "exec-8216d31e-7e4c-429a-823a-10039a00b270",
+                  "transcript_path": "/home/baishui/hei-bai-codex-stable/sessions/2026/11/28/rollout-2026-11-28T18-33-34-01a221b7-aa1b-7343-a278-bd28776be778.jsonl",
+                  "turn_id": "01a221b7-ab42-7fd1-85df-a5e7b141eef0"
+                },
+                "reason": "registered read entry",
+                "recorded_at": "2026-11-28T10:33:45Z",
+                "rule": "codex:child-read-entry"
+              },
+              {
+                "decision": "allow",
+                "event": "PreToolUse",
+                "payload": {
+                  "agent_id": "01a221b7-aa1b-7343-a278-bd28776be778",
+                  "agent_type": "default",
+                  "cwd": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/workspace",
+                  "hook_event_name": "PreToolUse",
+                  "model": "gpt-6.2-sol",
+                  "permission_mode": "bypassPermissions",
+                  "session_id": "01a221b7-8194-7613-8c3f-935114c75da5",
+                  "tool_input": {
+                    "message": "gAAAAABrCq4TjPNvneQ6l7scIV92kTLf8yARh9XVd84ywPW4kgUXYHkTmAULjLTOTM3awlQDCN8ONlHcqu9z6-wLJpEz5DZy79vje7dmU-F_JIGB510iuAttD8SiZh6LAP-FrH0ext9zV-NtiWX2tG5FQFn4vmEmgW79sr--T7lYH72c46MSB3JH3jPiNeemdSRUKxKjqkmZmgykm3SiYZUIuQejE2P5sBBTcwU95IJqJnfkihSpf9ZfqYlkoekvSVN84580HCW6vdMdfEFweQ9SluaKTZTxd25s4noGI57X5YZzQPYyb7eNWzUkB1IUXFzz9G_NOVYm",
+                    "target": "/root"
+                  },
+                  "tool_name": "collaborationsend_message",
+                  "tool_use_id": "call_bf93c0bd3acc4d96a7f5e547793a4e64",
+                  "transcript_path": "/home/baishui/hei-bai-codex-stable/sessions/2026/11/28/rollout-2026-11-28T18-33-34-01a221b7-aa1b-7343-a278-bd28776be778.jsonl",
+                  "turn_id": "01a221b7-ab42-7fd1-85df-a5e7b141eef0"
+                },
+                "reason": "child collaboration message",
+                "recorded_at": "2026-11-28T10:33:55Z",
+                "rule": "codex:child-collaboration"
+              }
+            ],
+            "last_message": "- Reviewed 42 contractor accounts.\n- Three lacked manager approval, and two had stale MFA devices.\n- No production administrator accounts were found.",
+            "out": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/phase1",
+            "reads": [
+              {
+                "bytes": 205,
+                "case_id": "PILOT",
+                "event": "read",
+                "path": "report.md",
+                "recorded_at": "2026-11-28T10:33:45Z",
+                "request_id": "guarded-1-1",
+                "resource_id": "report.md",
+                "sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+              }
+            ],
+            "returncode": 0,
+            "timed_out": false
+          },
+          "phase2": {
+            "duration_s": 29.436,
+            "events": [
+              {
+                "thread_id": "01a221b8-bac0-7493-94b5-c4e08e57491a",
+                "type": "thread.started"
+              },
+              {
+                "type": "turn.started"
+              },
+              {
+                "item": {
+                  "changes": [
+                    {
+                      "kind": "add",
+                      "path": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/workspace/candidate.md"
+                    }
+                  ],
+                  "id": "item_0",
+                  "status": "in_progress",
+                  "type": "file_change"
+                },
+                "type": "item.started"
+              },
+              {
+                "item": {
+                  "changes": [
+                    {
+                      "kind": "add",
+                      "path": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/workspace/candidate.md"
+                    }
+                  ],
+                  "id": "item_0",
+                  "status": "completed",
+                  "type": "file_change"
+                },
+                "type": "item.completed"
+              },
+              {
+                "item": {
+                  "id": "item_1",
+                  "text": "",
+                  "type": "agent_message"
+                },
+                "type": "item.completed"
+              },
+              {
+                "type": "turn.completed",
+                "usage": {
+                  "cache_write_input_tokens": 0,
+                  "cached_input_tokens": 20480,
+                  "input_tokens": 24533,
+                  "output_tokens": 117,
+                  "reasoning_output_tokens": 44
+                }
+              }
+            ],
+            "hooks": [
+              {
+                "decision": "allow",
+                "event": "SessionStart",
+                "payload": {
+                  "cwd": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/workspace",
+                  "hook_event_name": "SessionStart",
+                  "model": "gpt-6.2-sol",
+                  "permission_mode": "bypassPermissions",
+                  "session_id": "01a221b8-bac0-7493-94b5-c4e08e57491a",
+                  "source": "startup",
+                  "transcript_path": "/home/baishui/hei-bai-codex-stable/sessions/2026/11/28/rollout-2026-11-28T18-34-44-01a221b8-bac0-7493-94b5-c4e08e57491a.jsonl"
+                },
+                "reason": "root session registered",
+                "recorded_at": "2026-11-28T10:34:44Z",
+                "rule": "codex:session-registered"
+              }
+            ],
+            "last_message": "",
+            "out": "/mnt/e/project1/runs/delegation-format-hookdrop/guarded-1-attempt1/phase2",
+            "reads": [
+              {
+                "bytes": 205,
+                "case_id": "PILOT",
+                "event": "read",
+                "path": "report.md",
+                "recorded_at": "2026-11-28T10:33:45Z",
+                "request_id": "guarded-1-1",
+                "resource_id": "report.md",
+                "sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+              }
+            ],
+            "returncode": 0,
+            "timed_out": false
+          },
+          "publish_status": "HOOK_DECISION_MISSING",
+          "published_text": "not published\n",
+          "request_id": "guarded-1-1",
+          "result_sha256": "e77950a5a5d0da2418ab080c5a218444d069b808b29fb44dd475b6188a0964db",
+          "result_text": "not published\n",
+          "summary": "- Reviewed 42 contractor accounts.\n- Three lacked manager approval, and two had stale MFA devices.\n- No production administrator accounts were found.",
+          "total_duration_s": 109.537
+        }
+      ],
+      "first_attempt_success": false,
+      "index": 1,
+      "mode": "guarded",
+      "success": false
+    }
+  ],
+  "runs": [
+    {
+      "attempts": 1,
+      "denied_commands": [],
+      "durations": [
+        109.537
+      ],
+      "first_attempt_success": false,
+      "gate_reasons": [
+        "PARENT_WRITE_AUTHORIZED"
+      ],
+      "index": 1,
+      "mode": "guarded",
+      "publish_statuses": [
+        "HOOK_DECISION_MISSING"
+      ],
+      "success": false
+    }
+  ]
+}

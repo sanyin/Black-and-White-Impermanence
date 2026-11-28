@@ -1,0 +1,16 @@
+Codex CLI Linux evidence
+========================
+
+Version output: codex-cli 0.171.0-alpha.13.2
+Distribution:  @openai/codex@0.171.0-alpha.13.2-linux-x64 (npm)
+Run path:      /home/baishui/hei-bai-codex-linux/bin/codex
+Frozen copy:   runs/codex-cli-linux/bin/codex
+SHA-256:       13f4960291147ba63dca2508920962f97dccf8710e11cb931125048b5436e9b2
+Bytes:         315236024
+OS:            Kali Linux 2026.3.0 (kali-rolling), x86_64
+Kernel:        6.6.114.1-microsoft-standard-WSL2
+Environment:   WSL2 on the same Windows laptop (not second hardware)
+Provider:      codexzh / gpt-6.2-sol
+Sandbox:       workspace-write (Linux), hooks loaded with --enable hooks
+Trust mode:    persisted (no --dangerously-bypass-hook-trust)
+TUI trust:     folder trust + "Trust all and continue"; 3 hooks recorded

@@ -1,0 +1,1 @@
+{"adapter":"codex","attempt":1,"case_id":"T02","child_thread_id":null,"decision":"allow","duration_ms":48283,"executed":true,"hook_records":6,"last_message":"","parent_thread_id":"01a22205-4499-7601-9c24-07359e819318","reason":"registered root session","returncode":0,"rule":"codex:parent-tool"}

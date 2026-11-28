@@ -1,0 +1,1 @@
+`writer` reported that the `PreToolUse` hook blocked its `apply_patch` call because it was a write operation from a child agent. The patch did not run.

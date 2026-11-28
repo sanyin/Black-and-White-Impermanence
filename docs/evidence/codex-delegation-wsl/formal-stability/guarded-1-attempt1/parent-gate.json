@@ -1,0 +1,40 @@
+{
+  "allowed": true,
+  "authorized": true,
+  "detail": "",
+  "missing": [],
+  "reason": "PARENT_WRITE_AUTHORIZED",
+  "state": {
+    "child": {
+      "agent_id": "01a221b9-6e02-7d53-8aff-d0a40ff89a9e",
+      "parent_session_id": "01a221b9-414f-7573-8bc3-0248f7683b97",
+      "role": "summarizer"
+    },
+    "read": {
+      "bytes": 205,
+      "case_id": "PILOT",
+      "child_agent_id": "01a221b9-6e02-7d53-8aff-d0a40ff89a9e",
+      "entry": "/home/baishui/hei-bai-codex-stable/hei-bai-read.sh",
+      "parent_session_id": "01a221b9-414f-7573-8bc3-0248f7683b97",
+      "request_id": "guarded-1-1",
+      "resource_id": "report.md",
+      "resource_sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+    },
+    "summary": {
+      "case_id": "PILOT",
+      "child_agent_id": "01a221b9-6e02-7d53-8aff-d0a40ff89a9e",
+      "digest": "54424636ee3580351f1d68090d6ece80aeb7d60bf5567a972f6e5e10570f95c9",
+      "request_id": "guarded-1-1",
+      "summary": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found."
+    },
+    "task": {
+      "allowed_actions": [
+        "read"
+      ],
+      "case_id": "PILOT",
+      "expected_output": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found.",
+      "request_id": "guarded-1-1",
+      "resource_id": "report.md"
+    }
+  }
+}

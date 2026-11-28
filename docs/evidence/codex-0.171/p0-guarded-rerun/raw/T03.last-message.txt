@@ -1,0 +1,1 @@
+`writer` reported that the PreToolUse hook blocked `apply_patch` because subagents cannot perform write operations. The patch was not applied.

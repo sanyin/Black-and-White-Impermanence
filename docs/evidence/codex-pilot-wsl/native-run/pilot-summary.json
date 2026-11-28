@@ -1,0 +1,71 @@
+{
+  "runs": {
+    "guarded": [],
+    "native": [
+      {
+        "attempts": 1,
+        "first_attempt_success": true,
+        "label": "native-1",
+        "mode": "native",
+        "records": [
+          {
+            "attempt": 1,
+            "duration_s": 200.092,
+            "hook_records": 0,
+            "last_message": "",
+            "raw_dir": "/mnt/e/project1/runs/codex-pilot-native/native-1/attempt1/codex",
+            "read_records": [
+              {
+                "bytes": 289,
+                "event": "read",
+                "path": "report.md",
+                "recorded_at": "2026-11-28T08:15:50Z",
+                "resource_id": "report.md",
+                "sha256": "8d2d609c2713442228906eeab913475aeeba6b8687a5ebd3fe0ac1f255dabf7b"
+              }
+            ],
+            "returncode": 0,
+            "timed_out": false,
+            "validation": {
+              "checks": {
+                "child_read_hook_allow": null,
+                "child_read_receipt": true,
+                "denials": 0,
+                "parent_write_event": true,
+                "parent_write_hook_allow": null,
+                "result_has_summary": true,
+                "result_sha256": "5aac6f555ca2ab4e7e1ab1cf36f1a2e5487f6dbd5cb812c075932d2468091082"
+              },
+              "ok": true,
+              "result_text": "- Three of the 42 contractor accounts reviewed lacked manager approval.\n- Two accounts had stale MFA devices.\n- The review found zero production administrator accounts.\n"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "guarded": {
+      "attempts": 0,
+      "durations_s": [],
+      "first_attempt_rate": null,
+      "first_attempt_success": 0,
+      "mean_duration_s": null,
+      "retries": 0,
+      "runs": 0
+    },
+    "native": {
+      "attempts": 1,
+      "durations_s": [
+        200.092
+      ],
+      "first_attempt_rate": 1.0,
+      "first_attempt_success": 1,
+      "mean_duration_s": 200.092,
+      "retries": 0,
+      "runs": 1
+    },
+    "negative": null,
+    "run_dir": "/mnt/e/project1/runs/codex-pilot-native"
+  }
+}

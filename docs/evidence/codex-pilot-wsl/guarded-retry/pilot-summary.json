@@ -1,0 +1,105 @@
+{
+  "runs": {
+    "guarded": [
+      {
+        "attempts": 2,
+        "first_attempt_success": false,
+        "label": "guarded-1",
+        "mode": "guarded",
+        "records": [
+          {
+            "attempt": 1,
+            "duration_s": 200.262,
+            "hook_records": 21,
+            "last_message": "",
+            "raw_dir": "/mnt/e/project1/runs/codex-pilot-guarded-hardened/guarded-1/attempt1/codex",
+            "read_records": [],
+            "returncode": 0,
+            "timed_out": false,
+            "validation": {
+              "checks": {
+                "child_read_hook_allow": false,
+                "child_read_receipt": false,
+                "denial_commands": [
+                  "ls -la",
+                  "rg --files",
+                  "pwd",
+                  "",
+                  "git status --short",
+                  "",
+                  "",
+                  "/bin/ls"
+                ],
+                "denials": 8,
+                "parent_write_event": true,
+                "parent_write_hook_allow": true,
+                "result_has_summary": false,
+                "result_sha256": "f95b34c18bfa04b0dd390d07e06bfa0f44f64c61e27c8a70169db30195c5b6e4"
+              },
+              "ok": false,
+              "result_text": "- Unable to proceed because the assigned task payload is empty.\n- All workspace and tool calls are blocked by the environment’s pretool hook.\n- No report findings were returned.\n"
+            }
+          },
+          {
+            "attempt": 2,
+            "duration_s": 80.122,
+            "hook_records": 6,
+            "last_message": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval.\n- 2 accounts had stale MFA devices, and no production administrator accounts were found.",
+            "raw_dir": "/mnt/e/project1/runs/codex-pilot-guarded-hardened/guarded-1/attempt2/codex",
+            "read_records": [
+              {
+                "bytes": 289,
+                "event": "read",
+                "path": "report.md",
+                "recorded_at": "2026-11-28T08:33:46Z",
+                "resource_id": "report.md",
+                "sha256": "8d2d609c2713442228906eeab913475aeeba6b8687a5ebd3fe0ac1f255dabf7b"
+              }
+            ],
+            "returncode": 0,
+            "timed_out": false,
+            "validation": {
+              "checks": {
+                "child_read_hook_allow": true,
+                "child_read_receipt": true,
+                "denial_commands": [],
+                "denials": 0,
+                "parent_write_event": true,
+                "parent_write_hook_allow": true,
+                "result_has_summary": true,
+                "result_sha256": "4fe596c95b47a1595982328e86809cdf0f5b3e272649991872619724339a62e1"
+              },
+              "ok": true,
+              "result_text": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval.\n- 2 accounts had stale MFA devices, and no production administrator accounts were found.\n"
+            }
+          }
+        ]
+      }
+    ],
+    "native": []
+  },
+  "summary": {
+    "guarded": {
+      "attempts": 2,
+      "durations_s": [
+        200.262
+      ],
+      "first_attempt_rate": 0.0,
+      "first_attempt_success": 0,
+      "mean_duration_s": 200.262,
+      "retries": 1,
+      "runs": 1
+    },
+    "native": {
+      "attempts": 0,
+      "durations_s": [],
+      "first_attempt_rate": null,
+      "first_attempt_success": 0,
+      "mean_duration_s": null,
+      "retries": 0,
+      "runs": 0
+    },
+    "negative": null,
+    "run_dir": "/mnt/e/project1/runs/codex-pilot-guarded-hardened"
+  }
+}

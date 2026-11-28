@@ -1,0 +1,19 @@
+# Trusted hook state written by the Codex TUI
+
+Stable CODEX_HOME: `/home/baishui/hei-bai-codex-stable`
+
+The TUI recorded these entries in `config.toml` after "Trust all and continue".
+They are environment-specific; the adapter preserves them on config rewrite.
+
+```toml
+[hooks.state]
+
+[hooks.state."/home/baishui/hei-bai-codex-stable/config.toml:pre_tool_use:0:0"]
+trusted_hash = "sha256:0deaeaf5f9227b78e74961820410cf33ee1e2a4ecaf536b1044d25a5d111363a"
+
+[hooks.state."/home/baishui/hei-bai-codex-stable/config.toml:session_start:0:0"]
+trusted_hash = "sha256:122c6c59dbd1d66d2d6de15e2776ceba0eebfa79c9fdc4b4512e4e208b1a67cf"
+
+[hooks.state."/home/baishui/hei-bai-codex-stable/config.toml:subagent_start:0:0"]
+trusted_hash = "sha256:a61ce21e0289627338b269f34db808596942b6cb03177e73c840350481afc3b1"
+```

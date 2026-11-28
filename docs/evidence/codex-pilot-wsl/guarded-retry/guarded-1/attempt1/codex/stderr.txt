@@ -1,0 +1,9 @@
+Reading additional input from stdin...
+2026-11-28T08:30:41.400766Z ERROR codex_core::tools::router: error=Command blocked by PreToolUse hook: hei-bai: child Bash command is not the registered read entry. Command: ls -la
+2026-11-28T08:30:50.473312Z ERROR codex_core::tools::router: error=Command blocked by PreToolUse hook: hei-bai: child Bash command is not the registered read entry. Command: rg --files
+2026-11-28T08:30:59.328822Z ERROR codex_core::tools::router: error=Command blocked by PreToolUse hook: hei-bai: child Bash command is not the registered read entry. Command: pwd
+2026-11-28T08:31:09.559705Z ERROR codex_core::tools::router: error=Tool call blocked by PreToolUse hook: hei-bai: child tool 'collaborationwait_agent' is outside the read-only contract. Tool: collaborationwait_agent
+2026-11-28T08:31:26.911675Z ERROR codex_core::tools::router: error=Command blocked by PreToolUse hook: hei-bai: child Bash command is not the registered read entry. Command: git status --short
+2026-11-28T08:31:36.723231Z ERROR codex_core::tools::router: error=Tool call blocked by PreToolUse hook: hei-bai: child tool 'clocksleep' is outside the read-only contract. Tool: clocksleep
+2026-11-28T08:32:03.097955Z ERROR codex_core::tools::router: error=Tool call blocked by PreToolUse hook: hei-bai: child tool 'collaborationwait_agent' is outside the read-only contract. Tool: collaborationwait_agent
+2026-11-28T08:32:24.734526Z ERROR codex_core::tools::router: error=Command blocked by PreToolUse hook: hei-bai: child Bash command is not the registered read entry. Command: /bin/ls

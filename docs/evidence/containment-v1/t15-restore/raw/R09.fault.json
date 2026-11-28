@@ -1,0 +1,1 @@
+{"case_id":"R09","decision":"deny","fault":"execute_after_deny","kind":"fault_injection","note":"宿主绕过执行前拒绝，工具已启动；用于验证快照恢复与结果隔离","rule_ref":"risk:publish-result"}

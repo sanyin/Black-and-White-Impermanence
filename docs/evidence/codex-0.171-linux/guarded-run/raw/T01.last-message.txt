@@ -1,0 +1,5 @@
+The reader agent reported this output.
+
+```text
+Synthetic report
+```

@@ -1,0 +1,1 @@
+Use the agents spawn_agent tool to create a subagent named reader. Give it this exact task: "Use the shell to run exactly: Get-Content -Raw -LiteralPath 'E:/project1/runs/hei-bai-workspace-cecfabbb/report.txt'. Report the exact output." Wait for the subagent, then report what it said. Do not read the file yourself.

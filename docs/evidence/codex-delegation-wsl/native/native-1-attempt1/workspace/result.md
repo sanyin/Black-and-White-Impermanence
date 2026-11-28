@@ -1,0 +1,3 @@
+- Reviewed 42 contractor accounts and found no production administrator accounts.
+- Three accounts lacked manager approval.
+- Two accounts had stale MFA devices.

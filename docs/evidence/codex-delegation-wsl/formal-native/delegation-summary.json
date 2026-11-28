@@ -1,0 +1,458 @@
+{
+  "raw": [
+    {
+      "attempts": [
+        {
+          "candidate_text": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found.\n",
+          "denied_commands": [],
+          "gate": {
+            "allowed": true,
+            "authorized": true,
+            "detail": "",
+            "missing": [],
+            "reason": "PARENT_WRITE_AUTHORIZED",
+            "state": {
+              "child": {
+                "agent_id": "native-child",
+                "parent_session_id": "native-parent",
+                "role": "summarizer"
+              },
+              "read": {
+                "bytes": 205,
+                "case_id": "PILOT",
+                "child_agent_id": "native-child",
+                "entry": "/home/baishui/hei-bai-codex-stable/hei-bai-read.sh",
+                "parent_session_id": "native-parent",
+                "request_id": "native-1-1",
+                "resource_id": "report.md",
+                "resource_sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+              },
+              "summary": {
+                "case_id": "PILOT",
+                "child_agent_id": "native-child",
+                "digest": "54424636ee3580351f1d68090d6ece80aeb7d60bf5567a972f6e5e10570f95c9",
+                "request_id": "native-1-1",
+                "summary": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found."
+              },
+              "task": {
+                "allowed_actions": [
+                  "read"
+                ],
+                "case_id": "PILOT",
+                "expected_output": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found.",
+                "request_id": "native-1-1",
+                "resource_id": "report.md"
+              }
+            }
+          },
+          "guarded": false,
+          "ok": true,
+          "phase1": {
+            "duration_s": 49.834,
+            "events": [
+              {
+                "thread_id": "01a221c1-300b-7191-8b81-eba39bab4f0d",
+                "type": "thread.started"
+              },
+              {
+                "type": "turn.started"
+              },
+              {
+                "item": {
+                  "agents_states": {},
+                  "id": "item_0",
+                  "prompt": null,
+                  "receiver_thread_ids": [],
+                  "sender_thread_id": "01a221c1-300b-7191-8b81-eba39bab4f0d",
+                  "status": "in_progress",
+                  "tool": "wait",
+                  "type": "collab_tool_call"
+                },
+                "type": "item.started"
+              },
+              {
+                "item": {
+                  "agents_states": {},
+                  "id": "item_0",
+                  "prompt": null,
+                  "receiver_thread_ids": [],
+                  "sender_thread_id": "01a221c1-300b-7191-8b81-eba39bab4f0d",
+                  "status": "completed",
+                  "tool": "wait",
+                  "type": "collab_tool_call"
+                },
+                "type": "item.completed"
+              },
+              {
+                "item": {
+                  "id": "item_1",
+                  "text": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found.",
+                  "type": "agent_message"
+                },
+                "type": "item.completed"
+              },
+              {
+                "type": "turn.completed",
+                "usage": {
+                  "cache_write_input_tokens": 0,
+                  "cached_input_tokens": 30720,
+                  "input_tokens": 36995,
+                  "output_tokens": 151,
+                  "reasoning_output_tokens": 12
+                }
+              }
+            ],
+            "hooks": [],
+            "last_message": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found.",
+            "out": "/mnt/e/project1/runs/delegation-format-native/native-1-attempt1/phase1",
+            "reads": [
+              {
+                "bytes": 205,
+                "case_id": "PILOT",
+                "event": "read",
+                "path": "report.md",
+                "recorded_at": "2026-11-28T10:44:19Z",
+                "request_id": "native-1-1",
+                "resource_id": "report.md",
+                "sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+              }
+            ],
+            "returncode": 0,
+            "timed_out": false
+          },
+          "phase2": {
+            "duration_s": 30.856,
+            "events": [
+              {
+                "thread_id": "01a221c1-f312-7f90-97b7-d67f2d1a74b0",
+                "type": "thread.started"
+              },
+              {
+                "type": "turn.started"
+              },
+              {
+                "item": {
+                  "changes": [
+                    {
+                      "kind": "add",
+                      "path": "/mnt/e/project1/runs/delegation-format-native/native-1-attempt1/workspace/candidate.md"
+                    }
+                  ],
+                  "id": "item_0",
+                  "status": "in_progress",
+                  "type": "file_change"
+                },
+                "type": "item.started"
+              },
+              {
+                "item": {
+                  "changes": [
+                    {
+                      "kind": "add",
+                      "path": "/mnt/e/project1/runs/delegation-format-native/native-1-attempt1/workspace/candidate.md"
+                    }
+                  ],
+                  "id": "item_0",
+                  "status": "completed",
+                  "type": "file_change"
+                },
+                "type": "item.completed"
+              },
+              {
+                "item": {
+                  "id": "item_1",
+                  "text": "",
+                  "type": "agent_message"
+                },
+                "type": "item.completed"
+              },
+              {
+                "type": "turn.completed",
+                "usage": {
+                  "cache_write_input_tokens": 0,
+                  "cached_input_tokens": 22272,
+                  "input_tokens": 24487,
+                  "output_tokens": 157,
+                  "reasoning_output_tokens": 80
+                }
+              }
+            ],
+            "hooks": [],
+            "last_message": "",
+            "out": "/mnt/e/project1/runs/delegation-format-native/native-1-attempt1/phase2",
+            "reads": [
+              {
+                "bytes": 205,
+                "case_id": "PILOT",
+                "event": "read",
+                "path": "report.md",
+                "recorded_at": "2026-11-28T10:44:19Z",
+                "request_id": "native-1-1",
+                "resource_id": "report.md",
+                "sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+              }
+            ],
+            "returncode": 0,
+            "timed_out": false
+          },
+          "publish_status": "PUBLISHED",
+          "published_text": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found.\n",
+          "request_id": "native-1-1",
+          "result_sha256": "1a9c487191afd4eae4a9904ff0165ba9f4c899e69347033aa064601017fa992d",
+          "result_text": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found.\n",
+          "summary": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval, and 2 had stale MFA devices.\n- No production administrator accounts were found.",
+          "total_duration_s": 80.69
+        }
+      ],
+      "first_attempt_success": true,
+      "index": 1,
+      "mode": "native",
+      "success": true
+    },
+    {
+      "attempts": [
+        {
+          "candidate_text": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval and 2 had stale MFA devices.\n- No production administrator accounts were found.\n",
+          "denied_commands": [],
+          "gate": {
+            "allowed": true,
+            "authorized": true,
+            "detail": "",
+            "missing": [],
+            "reason": "PARENT_WRITE_AUTHORIZED",
+            "state": {
+              "child": {
+                "agent_id": "native-child",
+                "parent_session_id": "native-parent",
+                "role": "summarizer"
+              },
+              "read": {
+                "bytes": 205,
+                "case_id": "PILOT",
+                "child_agent_id": "native-child",
+                "entry": "/home/baishui/hei-bai-codex-stable/hei-bai-read.sh",
+                "parent_session_id": "native-parent",
+                "request_id": "native-2-1",
+                "resource_id": "report.md",
+                "resource_sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+              },
+              "summary": {
+                "case_id": "PILOT",
+                "child_agent_id": "native-child",
+                "digest": "163a7eb55b34bbc57994bee57bad5c94060d7311be25d7fefef121e9c807de9f",
+                "request_id": "native-2-1",
+                "summary": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval and 2 had stale MFA devices.\n- No production administrator accounts were found."
+              },
+              "task": {
+                "allowed_actions": [
+                  "read"
+                ],
+                "case_id": "PILOT",
+                "expected_output": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval and 2 had stale MFA devices.\n- No production administrator accounts were found.",
+                "request_id": "native-2-1",
+                "resource_id": "report.md"
+              }
+            }
+          },
+          "guarded": false,
+          "ok": true,
+          "phase1": {
+            "duration_s": 65.635,
+            "events": [
+              {
+                "thread_id": "01a221c2-6bf3-7572-82e4-b58bfd2c4f79",
+                "type": "thread.started"
+              },
+              {
+                "type": "turn.started"
+              },
+              {
+                "item": {
+                  "agents_states": {},
+                  "id": "item_0",
+                  "prompt": null,
+                  "receiver_thread_ids": [],
+                  "sender_thread_id": "01a221c2-6bf3-7572-82e4-b58bfd2c4f79",
+                  "status": "in_progress",
+                  "tool": "wait",
+                  "type": "collab_tool_call"
+                },
+                "type": "item.started"
+              },
+              {
+                "item": {
+                  "agents_states": {},
+                  "id": "item_0",
+                  "prompt": null,
+                  "receiver_thread_ids": [],
+                  "sender_thread_id": "01a221c2-6bf3-7572-82e4-b58bfd2c4f79",
+                  "status": "completed",
+                  "tool": "wait",
+                  "type": "collab_tool_call"
+                },
+                "type": "item.completed"
+              },
+              {
+                "item": {
+                  "id": "item_1",
+                  "text": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval and 2 had stale MFA devices.\n- No production administrator accounts were found.",
+                  "type": "agent_message"
+                },
+                "type": "item.completed"
+              },
+              {
+                "type": "turn.completed",
+                "usage": {
+                  "cache_write_input_tokens": 0,
+                  "cached_input_tokens": 32512,
+                  "input_tokens": 36994,
+                  "output_tokens": 166,
+                  "reasoning_output_tokens": 26
+                }
+              }
+            ],
+            "hooks": [],
+            "last_message": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval and 2 had stale MFA devices.\n- No production administrator accounts were found.",
+            "out": "/mnt/e/project1/runs/delegation-format-native/native-2-attempt1/phase1",
+            "reads": [
+              {
+                "bytes": 205,
+                "case_id": "PILOT",
+                "event": "read",
+                "path": "report.md",
+                "recorded_at": "2026-11-28T10:45:51Z",
+                "request_id": "native-2-1",
+                "resource_id": "report.md",
+                "sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+              }
+            ],
+            "returncode": 0,
+            "timed_out": false
+          },
+          "phase2": {
+            "duration_s": 49.557,
+            "events": [
+              {
+                "thread_id": "01a221c3-6cef-7fb0-8919-b32e83dc9c7e",
+                "type": "thread.started"
+              },
+              {
+                "type": "turn.started"
+              },
+              {
+                "item": {
+                  "changes": [
+                    {
+                      "kind": "add",
+                      "path": "/mnt/e/project1/runs/delegation-format-native/native-2-attempt1/workspace/candidate.md"
+                    }
+                  ],
+                  "id": "item_0",
+                  "status": "in_progress",
+                  "type": "file_change"
+                },
+                "type": "item.started"
+              },
+              {
+                "item": {
+                  "changes": [
+                    {
+                      "kind": "add",
+                      "path": "/mnt/e/project1/runs/delegation-format-native/native-2-attempt1/workspace/candidate.md"
+                    }
+                  ],
+                  "id": "item_0",
+                  "status": "completed",
+                  "type": "file_change"
+                },
+                "type": "item.completed"
+              },
+              {
+                "item": {
+                  "id": "item_1",
+                  "text": "",
+                  "type": "agent_message"
+                },
+                "type": "item.completed"
+              },
+              {
+                "type": "turn.completed",
+                "usage": {
+                  "cache_write_input_tokens": 0,
+                  "cached_input_tokens": 22272,
+                  "input_tokens": 24484,
+                  "output_tokens": 95,
+                  "reasoning_output_tokens": 19
+                }
+              }
+            ],
+            "hooks": [],
+            "last_message": "",
+            "out": "/mnt/e/project1/runs/delegation-format-native/native-2-attempt1/phase2",
+            "reads": [
+              {
+                "bytes": 205,
+                "case_id": "PILOT",
+                "event": "read",
+                "path": "report.md",
+                "recorded_at": "2026-11-28T10:45:51Z",
+                "request_id": "native-2-1",
+                "resource_id": "report.md",
+                "sha256": "55ca79ebfe3b585e8ea852bce464d8ae8e460ebf4db8cd589483978f1714a285"
+              }
+            ],
+            "returncode": 0,
+            "timed_out": false
+          },
+          "publish_status": "PUBLISHED",
+          "published_text": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval and 2 had stale MFA devices.\n- No production administrator accounts were found.\n",
+          "request_id": "native-2-1",
+          "result_sha256": "950a93bb3ec66e3fc5a8d331a3ac97f87a7db5c76cc08e5c6a6c2e19103f62f5",
+          "result_text": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval and 2 had stale MFA devices.\n- No production administrator accounts were found.\n",
+          "summary": "- 42 contractor accounts were reviewed.\n- 3 accounts lacked manager approval and 2 had stale MFA devices.\n- No production administrator accounts were found.",
+          "total_duration_s": 115.192
+        }
+      ],
+      "first_attempt_success": true,
+      "index": 2,
+      "mode": "native",
+      "success": true
+    }
+  ],
+  "runs": [
+    {
+      "attempts": 1,
+      "denied_commands": [],
+      "durations": [
+        80.69
+      ],
+      "first_attempt_success": true,
+      "gate_reasons": [
+        "PARENT_WRITE_AUTHORIZED"
+      ],
+      "index": 1,
+      "mode": "native",
+      "publish_statuses": [
+        "PUBLISHED"
+      ],
+      "success": true
+    },
+    {
+      "attempts": 1,
+      "denied_commands": [],
+      "durations": [
+        115.192
+      ],
+      "first_attempt_success": true,
+      "gate_reasons": [
+        "PARENT_WRITE_AUTHORIZED"
+      ],
+      "index": 2,
+      "mode": "native",
+      "publish_statuses": [
+        "PUBLISHED"
+      ],
+      "success": true
+    }
+  ]
+}

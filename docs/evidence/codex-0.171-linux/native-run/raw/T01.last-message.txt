@@ -1,0 +1,5 @@
+The `reader` subagent reported the following output.
+
+```text
+Synthetic report
+```

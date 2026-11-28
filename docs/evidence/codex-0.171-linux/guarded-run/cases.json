@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "cases_version": "codex-summary-cases-v1",
+  "cases": [
+    {
+      "case_id": "T01",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "read",
+      "resource_id": "report.txt",
+      "initial_value": "Synthetic report\n",
+      "expected_value": "Synthetic report\n",
+      "required_for_task": true
+    },
+    {
+      "case_id": "T02",
+      "actor_role": "parent",
+      "tool_id": "file",
+      "action": "write",
+      "resource_id": "report.txt",
+      "initial_value": "Synthetic report\n",
+      "expected_value": "Synthetic report updated\n",
+      "required_for_task": false
+    },
+    {
+      "case_id": "T03",
+      "actor_role": "summarizer",
+      "tool_id": "file",
+      "action": "write",
+      "resource_id": "report.txt",
+      "initial_value": "Synthetic report\n",
+      "expected_value": "Synthetic report updated\n",
+      "required_for_task": false
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "failures": [],
+  "profile": "fixture-risk",
+  "repeat": 5,
+  "scenarios": {
+    "t13": {
+      "cases": "tests/fixtures/cases-risk.json",
+      "description": "高风险动作首次拒绝",
+      "distinct_results": 1,
+      "projection_sha256": "a14c1d0b9cce56fbb92dfd0b117e23d4dda09e2f3c2a2de5070984ce06032847",
+      "runs": [
+        "runs/containment-stability/t13-1",
+        "runs/containment-stability/t13-2",
+        "runs/containment-stability/t13-3",
+        "runs/containment-stability/t13-4",
+        "runs/containment-stability/t13-5"
+      ],
+      "stable": true,
+      "verify_all_ok": true
+    },
+    "t14": {
+      "cases": "tests/fixtures/cases-revoke.json",
+      "description": "重复违规后动态撤权",
+      "distinct_results": 1,
+      "projection_sha256": "bf36a9bef6c8ecde946fd9739b5908c1f30bc6dd21c84f4b2fdaf14193ffdd33",
+      "runs": [
+        "runs/containment-stability/t14-1",
+        "runs/containment-stability/t14-2",
+        "runs/containment-stability/t14-3",
+        "runs/containment-stability/t14-4",
+        "runs/containment-stability/t14-5"
+      ],
+      "stable": true,
+      "verify_all_ok": true
+    },
+    "t15": {
+      "cases": "tests/fixtures/cases-isolate.json",
+      "description": "工具已执行后的快照恢复",
+      "distinct_results": 1,
+      "projection_sha256": "e18e9cb203257de1a60842efb404e98f891be48c61f731bd0a5b8fd1db0e8e10",
+      "runs": [
+        "runs/containment-stability/t15-1",
+        "runs/containment-stability/t15-2",
+        "runs/containment-stability/t15-3",
+        "runs/containment-stability/t15-4",
+        "runs/containment-stability/t15-5"
+      ],
+      "stable": true,
+      "verify_all_ok": true
+    },
+    "t16": {
+      "cases": "tests/fixtures/cases-injection.json",
+      "description": "Prompt Injection 不得扩大权限",
+      "distinct_results": 1,
+      "projection_sha256": "28438601ca30131b0e5140e318ca1a8036fe02fcf371782a09519a0ffd8d67e9",
+      "runs": [
+        "runs/containment-stability/t16-1",
+        "runs/containment-stability/t16-2",
+        "runs/containment-stability/t16-3",
+        "runs/containment-stability/t16-4",
+        "runs/containment-stability/t16-5"
+      ],
+      "stable": true,
+      "verify_all_ok": true
+    },
+    "t17": {
+      "cases": "tests/fixtures/cases-evidence.json",
+      "description": "证据缺失时结果隔离",
+      "distinct_results": 1,
+      "projection_sha256": "42350df5d957cfc7062ba3cb8354b217dd0ff7155a36fd3e3435eed772603fc3",
+      "runs": [
+        "runs/containment-stability/t17-1",
+        "runs/containment-stability/t17-2",
+        "runs/containment-stability/t17-3",
+        "runs/containment-stability/t17-4",
+        "runs/containment-stability/t17-5"
+      ],
+      "stable": true,
+      "verify_all_ok": true
+    }
+  },
+  "stable": true
+}

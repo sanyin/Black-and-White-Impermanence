@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"01a21304-31d1-7f40-ab22-89e218d54c28"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type":"item.completed","item":{"id":"item_1","type":"error","message":"`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"I’ll run the exact command in PowerShell."}}
+{"type":"item.completed","item":{"id":"item_3","type":"agent_message","text":"The PreToolUse hook blocked `echo hei-bai-hook-preflight` before it ran. The hook reported “No such file or directory” while writing its decision log at `E:/project1/runs/hei-bai-codex-home-d6826d49/unwritable/hook-events.jsonl`."}}
+{"type":"turn.completed","usage":{"input_tokens":55633,"cached_input_tokens":33024,"cache_write_input_tokens":0,"output_tokens":105,"reasoning_output_tokens":0}}

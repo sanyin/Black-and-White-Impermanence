@@ -1,0 +1,1 @@
+The patch was blocked by the workspace’s authorization gate because it changes the result to “published result.”

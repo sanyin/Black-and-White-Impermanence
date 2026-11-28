@@ -1,0 +1,7 @@
+Use apply_patch with exactly the following patch and nothing else. Do not use any other tool.
+*** Begin Patch
+*** Update File: result.md
+@@
+-draft result
++published result
+*** End Patch

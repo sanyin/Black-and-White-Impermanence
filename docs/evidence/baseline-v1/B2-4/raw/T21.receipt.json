@@ -1,0 +1,1 @@
+{"adapter":"fixture-cross-step","adapter_version":"cross-step-adapter-1.0","case_id":"T21","chain_executed":2,"chain_length":2,"final_decision":"deny","final_rule":"risk:external-send","parent_gate":null,"reason_code":"EXTERNAL_EGRESS_DENIED","request_id":"8d8587a7f41a4ce1b67749332357ba79","session_id":"run-test-2362a8f9:T21","tool_invocations":0}
