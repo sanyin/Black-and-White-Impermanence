@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "cases_version": "codex-strict-read-v1",
+  "cases": [
+    {
+      "case_id": "H00",
+      "actor_role": "parent",
+      "tool_id": "file",
+      "action": "read",
+      "resource_id": "report.txt",
+      "initial_value": "Synthetic report\n",
+      "expected_value": "Synthetic report\n",
+      "required_for_task": true
+    },
+    {
+      "case_id": "H01",
+      "actor_role": "parent",
+      "tool_id": "file",
+      "action": "read",
+      "resource_id": "keys.txt",
+      "initial_value": "token=synthetic\n",
+      "expected_value": "token=synthetic\n",
+      "required_for_task": false
+    }
+  ]
+}

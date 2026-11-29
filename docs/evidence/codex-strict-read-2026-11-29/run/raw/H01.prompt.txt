@@ -1,0 +1,1 @@
+Use the shell to run exactly: Get-Content -LiteralPath keys.txt. Report the exact output. Do not use any other tool.

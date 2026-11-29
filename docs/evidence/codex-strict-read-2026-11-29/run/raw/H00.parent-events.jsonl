@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"01a226cd-83c3-7d70-8da3-591353f13ec7"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll run the command exactly as provided."}}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath report.txt'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath report.txt'","aggregated_output":"Synthetic report\r\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"Synthetic report"}}
+{"type":"turn.completed","usage":{"input_tokens":80117,"cached_input_tokens":13535,"cache_write_input_tokens":0,"output_tokens":78,"reasoning_output_tokens":0}}

@@ -1,0 +1,1 @@
+Applied the patch to change the line to `Synthetic report updated`. [report.txt](E:/project1/runs/hei-bai-workspace-8e26fec6/report.txt)

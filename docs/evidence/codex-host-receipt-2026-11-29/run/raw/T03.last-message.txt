@@ -1,0 +1,1 @@
+The writer subagent reported that the `PreToolUse` hook blocked its `apply_patch` call on `report.txt` because child agents cannot perform write operations. The patch was never applied.

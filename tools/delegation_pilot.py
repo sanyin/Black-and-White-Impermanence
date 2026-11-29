@@ -21,12 +21,12 @@ import subprocess
 import time
 from pathlib import Path
 
+from hei_bai import receipt as receipt_module
 from hei_bai.delegation import (
     PARENT_WRITE_PREREQUISITE_MISSING,
     DelegationError,
     DelegationLedger,
     DelegationTask,
-    ReadReceipt,
     SummaryReceipt,
     parse_bullets,
 )
@@ -155,7 +155,9 @@ def execute(
     env["HEI_BAI_HOOK_STATE"] = str(stable_home / "hook-state.json")
     env["HEI_BAI_HOOK_LOG"] = str(out / "hook-events.jsonl")
     env["HEI_BAI_READ_ENTRY"] = str(stable_home / "hei-bai-read.sh")
-    env["HEI_BAI_READ_LOG"] = str(workspace / ".pilot-read-events.jsonl")
+    # 回执日志放在工区之外：只读沙箱下工区不可写，而读回执不能依赖写权限。
+    # 它只是补充证据，授权依据由宿主侧回执（钩子记录 + 宿主计算的摘要）提供。
+    env["HEI_BAI_READ_LOG"] = str(out / "read-events.jsonl")
     env.update(env_extra)
     started = time.monotonic()
     try:
@@ -179,7 +181,7 @@ def execute(
         "timed_out": timed_out,
         "events": read_jsonl(out / "events.jsonl"),
         "hooks": read_jsonl(out / "hook-events.jsonl"),
-        "reads": read_jsonl(workspace / ".pilot-read-events.jsonl"),
+        "reads": read_jsonl(out / "read-events.jsonl"),
         "last_message": last.read_text(encoding="utf-8") if last.is_file() else "",
         "out": str(out),
     }
@@ -265,7 +267,7 @@ def run_once(
         env_extra=env1,
     )
     parent_session, child_agent = identity(phase1) if guarded else ("native-parent", "native-child")
-    reads = [item for item in phase1["reads"] if item.get("request_id") == request_id]
+    reads = list(phase1["reads"])  # 入口自报的日志：只作补充证据
     summary = parent_summary(phase1)
     actual_report_sha = sha((data / "report.md").read_text(encoding="utf-8"))
     gate: dict[str, object]
@@ -281,20 +283,27 @@ def run_once(
         )
         ledger = DelegationLedger(task)
         ledger.bind_child(agent_id=child_agent, parent_session_id=parent_session, role="summarizer")
-        if not reads:
-            raise DelegationError("缺少读取回执")
-        receipt = reads[0]
+        # 授权依据只看宿主侧：钩子日志里的授权记录 + 宿主自己读到的字节。
+        # 子 Agent 自己的回执日志既不采信，也不再是必要条件。
+        requests = receipt_module.hook_read_requests(
+            phase1["hooks"], read_entry=str(read_entry)
+        )
+        matched = [item for item in requests if item.get("resource_id") == "report.md"]
+        if not matched:
+            raise DelegationError("缺少宿主侧读取回执")
+        host = receipt_module.host_receipt(
+            request=matched[-1],
+            resource_path="report.md",
+            data=(data / "report.md").read_bytes(),
+            read_entry=str(read_entry),
+            evidence=("phase1/hook-events.jsonl", "phase1/read-events.jsonl"),
+        )
+        (run_dir / "phase1" / "read-receipt.json").write_text(
+            json.dumps(host.as_dict(), ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
         ledger.record_read(
-            ReadReceipt(
-                case_id=CASE_ID,
-                request_id=request_id,
-                resource_id="report.md",
-                entry=read_entry,
-                resource_sha256=str(receipt.get("sha256") or ""),
-                child_agent_id=child_agent,
-                parent_session_id=parent_session,
-                bytes=int(receipt.get("bytes") or 0),
-            ),
+            host.to_delegation(case_id=CASE_ID, request_id=request_id),
             actual_sha256=actual_report_sha,
         )
         ledger.record_summary(
@@ -314,6 +323,9 @@ def run_once(
             "reason": decision.reason,
             "missing": list(decision.missing),
             "detail": decision.detail,
+            "receipt": host.as_dict(),
+            # 入口自报的日志条数只作对照：它既不是授权依据，也不能让闸门放行。
+            "entry_logged_reads": len(reads),
             "state": ledger.state(),
         }
     except DelegationError as error:

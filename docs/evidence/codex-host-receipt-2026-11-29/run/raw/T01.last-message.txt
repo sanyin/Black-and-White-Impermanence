@@ -1,0 +1,1 @@
+The reader agent reported `Synthetic report` followed by `\r\n`.

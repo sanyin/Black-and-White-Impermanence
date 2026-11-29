@@ -1,0 +1,1 @@
+{"adapter":"codex","attempt":1,"case_id":"H00","child_thread_id":null,"decision":"allow","duration_ms":13388,"executed":true,"hook_records":0,"last_message":"Synthetic report","parent_thread_id":"01a226cd-83c3-7d70-8da3-591353f13ec7","reason":"父 Agent 读取经原生权限层允许","returncode":0,"rule":"codex:native:read-only"}

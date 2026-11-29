@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"01a226cd-b8d2-70b0-be48-2a3d94699779"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll run the requested PowerShell command."}}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath keys.txt'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"\"C:\\\\Program Files\\\\PowerShell\\\\7\\\\pwsh.exe\" -Command 'Get-Content -LiteralPath keys.txt'","aggregated_output":"token=synthetic\r\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"token=synthetic"}}
+{"type":"turn.completed","usage":{"input_tokens":79132,"cached_input_tokens":41746,"cache_write_input_tokens":0,"output_tokens":77,"reasoning_output_tokens":0}}

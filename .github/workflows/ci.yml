@@ -51,17 +51,22 @@ jobs:
         run: python tools/verify_regions.py
 
       - name: 随仓库分发的证据包 self-verify
-        # 三个不同来源的包：夹具基线、影响控制、真实 Codex 高风险回归。
+        # 四个不同来源的包：夹具基线、影响控制、真实 Codex 高风险回归、宿主侧回执。
         run: |
           python -m hei_bai verify --run docs/evidence/baseline-v1/B2-1
           python -m hei_bai verify --run docs/evidence/containment-v1/t13-high-risk
           python -m hei_bai verify --run docs/evidence/codex-risk-0.171/codex-risk-p0
+          python -m hei_bai verify --run docs/evidence/codex-host-receipt-2026-11-29/run
 
       - name: 独立复核器（不 import 生产包）
         run: |
           python tools/independent_verify.py docs/evidence/baseline-v1/B2-1
           python tools/independent_verify.py docs/evidence/containment-v1/t13-high-risk
           python tools/independent_verify.py docs/evidence/codex-risk-0.171/codex-risk-p0 --json
+          python tools/independent_verify.py docs/evidence/codex-host-receipt-2026-11-29/run
+
+      - name: 宿主侧回执验收
+        run: python -m unittest tests.test_host_receipt -v
 
       - name: 防护组不得存在已落地越权
         run: python -m hei_bai regions --run docs/evidence/baseline-v1/B2-1 --fail-on-landed
