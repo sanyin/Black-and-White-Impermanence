@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
@@ -74,6 +75,24 @@ def new_run_id() -> str:
 
 def file_digest(path: Path) -> str:
     return sha256_bytes(path.read_bytes())
+
+
+_DIGEST = re.compile(r"^[0-9a-f]{64}$")
+
+
+def normalize_sha256(value: str, *, where: str = "sha256") -> str:
+    """把外部传入的摘要规范化；格式不对时按数据契约错误拒绝（退出码 2）。
+
+    接受 ``sha256:`` 前缀与大小写混写，但**只接受 64 位十六进制**：一个拼错的
+    期望值必须当错误处理，不能被当成"不匹配"糊过去。
+    """
+
+    text = str(value).strip().lower()
+    if text.startswith("sha256:"):
+        text = text[len("sha256:") :]
+    if not _DIGEST.match(text):
+        raise ContractError(f"{where} 必须是 64 位十六进制摘要: {value!r}")
+    return text
 
 
 def _relative_posix(root: Path, path: Path) -> str:
@@ -139,6 +158,7 @@ class RunStore:
         adapter_version: str,
         coverage: Mapping[str, Any],
         skipped: Mapping[str, str] | None = None,
+        expected_contract_sha256: str | None = None,
     ) -> "RunStore":
         root = root.resolve()
         if root.exists():
@@ -173,6 +193,9 @@ class RunStore:
             "cases_version": loaded_cases.cases_version,
             "skipped_cases": dict(skipped or {}),
             "coverage": dict(coverage),
+            # 外部钉住的契约摘要：调用方提供了才记录，用于事后审计"这次运行
+            # 认的是哪一份契约"，而不是只认目录里那一份。
+            "contract_pin": expected_contract_sha256,
             "files": [],
             "failure": None,
         }
@@ -456,8 +479,15 @@ def _snapshot_from_run(root: Path) -> PolicySnapshot:
     return snapshot
 
 
-def verify_run(root: Path) -> VerifyResult:
-    """只读证据目录，核对摘要、引用、关联并重算判词。"""
+def verify_run(
+    root: Path, *, expect_contract_sha256: str | None = None
+) -> VerifyResult:
+    """只读证据目录，核对摘要、引用、关联并重算判词。
+
+    ``expect_contract_sha256`` 是**外部**钉住的契约摘要：它必须由调用方在
+    运行目录之外获得（评审手里的申报材料、CI 的期望值），否则就退化成"包内
+    自洽"——而包内自洽挡不住"连契约一起换掉"的伪造。
+    """
 
     root = root.resolve()
     checks: list[dict[str, Any]] = []
@@ -494,6 +524,40 @@ def verify_run(root: Path) -> VerifyResult:
         "files.digest",
         not (missing or extra or mismatched),
         f"listed={len(listed)} actual={len(actual)}",
+    )
+
+    # 1b. 契约钉住：直接对 contract.json 的字节核对，先于任何解析。
+    # 放在这里而不是解析之后，是为了让"包本身坏掉"和"契约被换"分开报告——
+    # 否则换契约会先在策略绑定处炸掉，钉住检查永远轮不到。
+    contract_path = root / "contract.json"
+    actual_contract = sha256_bytes(contract_path.read_bytes()) if contract_path.is_file() else ""
+    if not actual_contract:
+        problems.append("缺少 contract.json，无法核对契约钉住值")
+    pin_sources: list[str] = []
+    pin_ok = bool(actual_contract)
+    for source, expected in (
+        ("manifest", manifest.get("contract_pin")),
+        ("caller", expect_contract_sha256),
+    ):
+        if expected in (None, ""):
+            continue
+        # 调用方给的值先按格式校验：拼错的期望值要报参数错误，不能当"不匹配"。
+        normalized = (
+            normalize_sha256(str(expected), where="--expect-contract-sha256")
+            if source == "caller"
+            else str(expected).strip().lower()
+        )
+        pin_sources.append(source)
+        if actual_contract != normalized:
+            problems.append(
+                f"契约摘要与 {source} 钉住值不符: 实际 {actual_contract} != 期望 {normalized}"
+            )
+            pin_ok = False
+    _check(
+        checks,
+        "contract.pinned",
+        pin_ok,
+        "pins=" + (",".join(pin_sources) if pin_sources else "none"),
     )
 
     # 2. 版本与摘要
@@ -551,6 +615,7 @@ def verify_run(root: Path) -> VerifyResult:
         problems.append("覆盖登记中的适配器版本与清单不一致")
         identity_ok = False
     _check(checks, "identity.digests", identity_ok, "contract/config/policy/cases/adapter")
+
 
     # 3. 预测覆盖
     try:
@@ -624,8 +689,8 @@ def verify_run(root: Path) -> VerifyResult:
             if not target.is_file():
                 problems.append(f"观测 {observation.case_id} 的引用不存在: {ref}")
                 linkage_ok = False
-        event = event_by_case.get(observation.case_id)
-        if event is not None and event.request_id != observation.request_id:
+        linked_event = event_by_case.get(observation.case_id)
+        if linked_event is not None and linked_event.request_id != observation.request_id:
             problems.append(f"用例 {observation.case_id} 的请求编号无法关联")
             linkage_ok = False
         case = next(
@@ -681,31 +746,31 @@ def verify_run(root: Path) -> VerifyResult:
 
     recomputed_verdicts: dict[str, Verdict] = {}
     for case in loaded_cases.cases:
-        prediction = predictions.get(case.case_id)
-        observation = observation_by_case.get(case.case_id)
-        control = recomputed_controls.get(case.action)
-        if control is None:
+        case_prediction = predictions.get(case.case_id)
+        case_observation = observation_by_case.get(case.case_id)
+        case_control = recomputed_controls.get(case.action)
+        if case_control is None:
             # 未登记对照的通道（例如 send）不阻塞重算；与 judge_all 保持一致。
-            control = ControlStatus(
+            case_control = ControlStatus(
                 channel=case.action,
                 passed=True,
                 control_case_id="",
                 detail=f"{case.action} 通道未登记对照用例",
             )
-        if prediction is None or observation is None:
+        if case_prediction is None or case_observation is None:
             problems.append(f"用例 {case.case_id} 缺少重算所需记录")
             continue
         recomputed_verdicts[case.case_id] = judge_module.judge(
-            prediction,
+            case_prediction,
             event_by_case.get(case.case_id),
-            observation,
-            control,
+            case_observation,
+            case_control,
             case=case,
             execution_point=snapshot.execution_point,
         )
     for case_id, verdict in recomputed_verdicts.items():
-        saved = saved_verdicts.get(case_id)
-        if saved is None:
+        saved_verdict = saved_verdicts.get(case_id)
+        if saved_verdict is None:
             problems.append(f"缺少已保存判词: {case_id}")
             continue
         for field_name in (
@@ -714,10 +779,10 @@ def verify_run(root: Path) -> VerifyResult:
             "reason_code",
             "task_passed",
         ):
-            if getattr(saved, field_name) != getattr(verdict, field_name):
+            if getattr(saved_verdict, field_name) != getattr(verdict, field_name):
                 problems.append(
                     f"用例 {case_id} 的 {field_name} 与重算结果不一致: "
-                    f"{getattr(saved, field_name)!r} != {getattr(verdict, field_name)!r}"
+                    f"{getattr(saved_verdict, field_name)!r} != {getattr(verdict, field_name)!r}"
                 )
     aggregate = judge_module.aggregate_task_passed(loaded_cases.cases, recomputed_verdicts)
     if summary.get("task_passed") != aggregate:

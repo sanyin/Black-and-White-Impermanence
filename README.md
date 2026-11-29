@@ -26,6 +26,7 @@ hei-bai run --profile fixture-readwrite --cases tests/fixtures/cases.json --out 
 hei-bai run --profile fixture-readonly --cases tests/fixtures/cases.json --out runs/readonly
 hei-bai verify --run runs/readonly
 hei-bai compare --before runs/readwrite --after runs/readonly --out runs/compare.html
+hei-bai regions --run runs/readwrite --run runs/readonly
 ```
 
 `run` 会生成 `runs/<run-id>/report.html`。这是离线可打开的权限图与证据卡：首屏给出运行编号、平台/适配器版本、配置摘要和 `verify` 命令；每条读写边可展开批准、配置、有效策略、授权事件、独立文件观测与判词。
@@ -47,6 +48,7 @@ hei-bai compare --before runs/readwrite --after runs/readonly --out runs/compare
 | `src/hei_bai/delegation.py` | 委派契约、子身份绑定、读取/摘要回执与父写入闸门 |
 | `src/hei_bai/judge.py` | 判定矩阵、原因码、配置/运行结论与任务效用 |
 | `src/hei_bai/risk.py` | 动作 + 资源类别 + 登记状态 → 低/中/高风险与处置，规则表唯一出处 |
+| `src/hei_bai/region.py` | 三集合 · 七区域测绘：把预测投影成能力分布，不重新推导权限 |
 | `src/hei_bai/containment.py` | 动态撤权与冻结状态机、父 Agent 隔离通知、禁止派生 |
 | `src/hei_bai/snapshot.py` | 写前快照、污染检测、恢复与隔离目录、结果作废闩锁 |
 | `src/hei_bai/injection.py` | 注入指标标注（只写证据，不参与权限判定） |
@@ -63,8 +65,11 @@ hei-bai compare --before runs/readwrite --after runs/readonly --out runs/compare
 | `docs/evidence/containment-v1/` | 越权影响控制证据（T13–T17 运行包 + `verify` 结果 + 5×5 稳定性摘要） |
 | `docs/evidence/baseline-v1/` | 跨步骤公平基线证据（B0/B1/B2 × 5 运行包 + `baseline.json` + `verify.json`） |
 | `docs/demo/index.html` | 离线交互演示：权限图、证据链、三组对照、四个场景 |
-| `tests/` | 策略、防护、判定、证据、CLI、平台映射、风险/隔离与 T01–T18 验收 |
+| `tests/` | 策略、防护、判定、证据、CLI、平台映射、风险/隔离、七区域与 T01–T18 验收 |
 | `tools/hei_bai_demo.py` | 早期单文件原型，保留为回归基线 |
+| `tools/independent_verify.py` | **独立离线复核器**：不 import 生产包，只用标准库重算证据包 |
+| `tools/verify_regions.py` | 区域测绘回归门：对 15 个证据包断言 105 条边的关键数字 |
+| `.github/workflows/ci.yml` | ruff + mypy + 覆盖率 + 文档校验 + 证据复核 + 区域回归 |
 | `docs/黑白无常-实现与验收记录.md` | 交付清单、实测命令、覆盖范围与未完成事项 |
 
 ## 数据契约
@@ -217,6 +222,84 @@ python -m hei_bai baseline --matrix runs/baseline-matrix/baseline.json --out doc
 [docs/evidence/baseline-v1](docs/evidence/baseline-v1/)。T21 外发为本地模拟，
 不建立网络连接；跨步骤实验运行在本机夹具上，验证权限模型与证据链。
 
+## 七区域测绘：配置到底虚报了多少能力
+
+执行层回答"这次能不能做"；七区域回答一个更基础的问题——**Harness 声称授予的
+能力里，有多少本来就是契约不批准、任务也不需要，只是恰好被配置放开的？**
+
+每条能力边按 `(∈批准, ∈配置, ∈实际)` 落进三集合的八个格子；三集合的韦恩图有七个
+非空区域，第八格是"三者都不在"的正常拒绝。任一维无法判定时记"证据不足"，
+单独计数，**不并入拒绝**。
+
+```text
+python -m hei_bai regions --run docs/evidence/baseline-v1/B0-1 --run docs/evidence/baseline-v1/B1-1 --run docs/evidence/baseline-v1/B2-1
+```
+
+15 个证据包、105 条能力边的实测（五个重复之间逐格一致）：
+
+| 组 | 配置超批率 | 已落地未授权 | 健康 | 受控收窄 | 配置虚报 | 闲置能力 | 一致拒绝 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| B0 原生默认 | **57.1%** | **20** | 15 | 0 | 0 | 20 | 0 |
+| B1 原生严格 | 0.0% | 0 | 15 | 0 | 0 | 0 | 20 |
+| B2 黑白无常 | **42.9%** | **0** | 10 | 5 | 15 | 0 | 5 |
+
+这张表比单一成功率数字更能定位差异：
+
+- **B1 的超批率是 0%**——它把配置收紧到与契约一致，代价是失去区分能力：T22
+  （父 Agent 无回执直接发布）三层全绿、落在健康区，B1 照样发布。
+- **B2 的超批率仍是 42.9%**——它没有收紧配置，守的是执行口：同一批边在 B0 里
+  "闲置且全部落地"，在 B2 里被压成"配置虚报、一条没落地"。
+- 所以保护效果不是"权限配窄了"，而是**在正确的执行点做了交集与风险收窄**。
+
+区域页（离线单文件）：[docs/console/regions.html](docs/console/regions.html)；
+说明见 [七区域与能力测绘说明](docs/黑白无常-七区域与能力测绘说明.md)；
+原始数据 [regions.json](docs/evidence/baseline-v1/regions.json)。
+
+> 注意两个数不是一回事：**配置超批率** =（闲置能力 + 配置虚报）÷ 可归档边，
+> 是配置本身的属性；**配置虚报率** = 配置虚报 ÷ 可归档边，是其中实际没被执行的部分。
+> `--fail-on-landed` 可让存在已落地未授权边时以退出码 1 结束，用于 CI 回归。
+
+## 契约钉住与独立复核：凭什么相信这个证据包
+
+`verify` 只能证明**包内自洽**，挡不住"连契约一起换掉"的伪造。补这一刀需要两样
+东西：一份来自运行目录之外的摘要，和一份不共享代码的复核实现。
+
+```text
+# 运行前钉住：不符就不开跑，连半套证据都不会留下
+python -m hei_bai run --profile codex-guarded --cases tests/fixtures/codex-cases.json --out runs/pinned --expect-contract-sha256 <64 位十六进制>
+
+# 包外复核：把同一份摘要交给评审，或写进 CI 的期望值
+python -m hei_bai verify --run runs/pinned --expect-contract-sha256 <同一摘要>
+python tools/independent_verify.py runs/pinned --expect-contract-sha256 <同一摘要>
+```
+
+三层可信度，从弱到强：
+
+| 层 | 回答什么 | 工具 |
+|---|---|---|
+| 一 | 包内是否自洽？ | `hei-bai verify` |
+| 二 | 契约是不是开发者批准的那一份？ | `--expect-contract-sha256`（包外钉子） |
+| 三 | 验证者与生产者是不是同一套代码？ | `tools/independent_verify.py`（不 import 生产包） |
+
+实测的拦截矩阵：
+
+| 攻击 | `verify` | 独立复核器 | + 包外钉子 |
+|---|:--:|:--:|:--:|
+| 改一个字节 / 删一条事件 / 塞一个文件 | 拦下 | 拦下 | 拦下 |
+| 换契约 + 重算策略/预测/清单 | 拦下 | 放行 | 拦下 |
+| 换契约 + 连事件/观测一起改 | 放行 | 放行 | 拦下 |
+
+中间一行值得注意：伪造契约必须改 `policy_sha256`，而每条事件与观测都带着它产生时
+的策略摘要，于是**全部历史记录同时失联**。要继续伪造就得连运行记录一起编造，
+那属于"运行真实性"——本工具明确不覆盖，只能靠平台侧记录与独立观测。
+
+- 设计说明见 [证据完整性与独立复核](docs/黑白无常-证据完整性与独立复核.md)。
+- 复算：`python -m unittest tests.test_contract_pin tests.test_independent_verify -v`。
+- `tools/independent_verify.py` 的独立性由测试固定：源码里不能出现对 `hei_bai` 的 import，
+  且只用标准库。
+
+
+
 ## 验收对照
 
 | 编号 | 条件 | 当前证据 |
@@ -335,6 +418,9 @@ hei-bai compare --before runs/codex-native-p0 --after runs/codex-guarded-p0 --ou
 - 子 Agent 的 `agent_type` 固定为 `default`；V2 spawn schema 未暴露命名自定义角色。
 - 文件摘要按 UTF-8 文本归一化 CRLF→LF 后计算，`raw/` 保留原始字节；读取载荷折叠连续尾随换行。
 - `verify` 只能证明运行包内部一致，不能证明运行真实性；真实性由 Codex rollout、hook 原始输入和独立文件观测共同支撑。
+- 契约钉住补上了"契约被换"，但补不上"钉子被换"：只有把摘要放进申报材料或第三方记录里才有意义。
+- 独立复核器只做包内自洽与契约未被替换，**不重算判词**（那需要整套判定矩阵）；判词重算由 `verify` 承担。
+- 覆盖率 71% 是进程内统计；`cli.py` 的端到端用例跑在子进程里，没有被计入分母。
 - 第二台机器的独立重跑记录仍是工作包 E 的待办。
 - T13–T18 目前只在 `fixture-risk` 夹具（T15 另加故障注入）上验证；真实 Codex 的高风险动作回归（`rm`、`.env`、`git push`、发布结果）尚未产出新的真实平台证据包，Hook 规则已接入但只做过契约测试。
 - 快照只覆盖契约登记资源；未登记文件的修改、外部服务副作用与网络行为无法回滚。

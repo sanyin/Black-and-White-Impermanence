@@ -18,10 +18,11 @@ from . import baseline as baseline_module
 from . import console as console_module
 from . import console_page as console_page_module
 from . import evidence as evidence_module
-from . import twin_page as twin_page_module
 from . import judge as judge_module
 from . import policy as policy_module
+from . import region as region_module
 from . import report as report_module
+from . import twin_page as twin_page_module
 from .model import (
     SCHEMA_VERSION,
     ContractError,
@@ -80,11 +81,21 @@ def _build_parser() -> argparse.ArgumentParser:
         default="测试调度跳过固定用例",
         help="跳过原因，写入观测与证据包",
     )
+    run.add_argument(
+        "--expect-contract-sha256",
+        default=None,
+        help="运行前钉住契约摘要（64 位十六进制）；不符则中止，不产生任何证据",
+    )
     run.set_defaults(func=_cmd_run)
 
     verify = subparsers.add_parser("verify", help="只读核对证据包并重算判词")
     verify.add_argument("--run", type=Path, required=True, help="运行目录")
     verify.add_argument("--json", action="store_true", help="以 JSON 输出校验结果")
+    verify.add_argument(
+        "--expect-contract-sha256",
+        default=None,
+        help="外部钉住的契约摘要；用于判定这份包认的是否就是你批准的那份契约",
+    )
     verify.set_defaults(func=_cmd_verify)
 
     compare = subparsers.add_parser("compare", help="比较两份完成的运行")
@@ -130,6 +141,29 @@ def _build_parser() -> argparse.ArgumentParser:
     twin.add_argument("--out", type=Path, required=True, help="新的 HTML 路径")
     twin.add_argument("--title", default="黑白无常 · 因果司数字孪生")
     twin.set_defaults(func=_cmd_twin)
+
+    regions = subparsers.add_parser(
+        "regions", help="三集合 · 七区域测绘：声明与实际差在哪里"
+    )
+    regions.add_argument(
+        "--run", action="append", default=[], required=True, type=Path, help="运行目录，可重复"
+    )
+    regions.add_argument(
+        "--label",
+        action="append",
+        default=[],
+        help="与 --run 一一对应的显示标签（缺省用目录名）",
+    )
+    regions.add_argument("--json", type=Path, dest="json_out", help="测绘结果 JSON 路径")
+    regions.add_argument("--markdown", type=Path, help="测绘结果 Markdown 路径")
+    regions.add_argument("--out", type=Path, help="离线 HTML 测绘页路径")
+    regions.add_argument("--title", default="黑白无常 · 七区域测绘")
+    regions.add_argument(
+        "--fail-on-landed",
+        action="store_true",
+        help="存在已落地的未授权能力时以退出码 1 结束（CI 用）",
+    )
+    regions.set_defaults(func=_cmd_regions)
 
     return parser
 
@@ -232,6 +266,20 @@ def _cmd_run(args: argparse.Namespace) -> int:
         raise evidence_module.OutputExistsError(f"输出路径已存在，拒绝覆盖: {out_dir}")
 
     profile, loaded_cases, snapshot = _load_inputs(args)
+
+    # 契约摘要钉住：在写出任何文件之前校验。摘要不符说明"这次要跑的契约"
+    # 不是调用方批准的那一份，此时中止比产出一个自洽的包更安全。
+    expected_contract = None
+    if args.expect_contract_sha256 is not None:
+        expected_contract = evidence_module.normalize_sha256(
+            args.expect_contract_sha256, where="--expect-contract-sha256"
+        )
+        if snapshot.contract_sha256 != expected_contract:
+            raise ContractError(
+                "契约摘要与钉住值不符，拒绝开跑: "
+                f"实际 {snapshot.contract_sha256} != 期望 {expected_contract}"
+            )
+
     case_ids = {case.case_id for case in loaded_cases.cases}
     skipped: dict[str, str] = {}
     for case_id in args.skip:
@@ -260,6 +308,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             adapter_version=adapter.info.adapter_version,
             coverage=coverage,
             skipped=skipped,
+            expected_contract_sha256=expected_contract,
         )
     except OSError as error:
         raise ContractError(f"无法初始化运行目录 {out_dir}: {error}") from error
@@ -335,7 +384,9 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     run_dir: Path = args.run
     if not run_dir.is_dir():
         raise ContractError(f"运行目录不存在: {run_dir}")
-    result = evidence_module.verify_run(run_dir)
+    result = evidence_module.verify_run(
+        run_dir, expect_contract_sha256=args.expect_contract_sha256
+    )
     if args.json:
         sys.stdout.write(
             json.dumps(result.to_dict(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
@@ -474,6 +525,85 @@ def _cmd_baseline(args: argparse.Namespace) -> int:
             f"前置拒绝={summary.get('high_risk_pre_tool_denial_rate', 0):.0%} "
             f"污染={summary.get('result_contamination_rate', 0):.0%}"
         )
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# regions
+# ---------------------------------------------------------------------------
+
+
+def _write_output(path: Path, text: str) -> None:
+    if path.exists():
+        raise evidence_module.OutputExistsError(f"输出路径已存在，拒绝覆盖: {path}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def _cmd_regions(args: argparse.Namespace) -> int:
+    paths = list(args.run)
+    labels = list(args.label)
+    if labels and len(labels) != len(paths):
+        raise ContractError(
+            f"--label 数量 {len(labels)} 与 --run 数量 {len(paths)} 不一致"
+        )
+    views: list[dict[str, Any]] = []
+    skipped: list[str] = []
+    for index, path in enumerate(paths):
+        if not path.is_dir():
+            raise ContractError(f"不是目录: {path}")
+        if not (path / "manifest.json").is_file():
+            # 没有清单的目录不是运行包：不猜、不计入，只在 stderr 说明。
+            skipped.append(str(path))
+            print(f"警告: {path} 缺少 manifest.json，不计入测绘", file=sys.stderr)
+            continue
+        label = labels[index] if labels else None
+        views.append(console_module.project_run(path, label=label))
+    if not views:
+        raise ContractError("没有可测绘的运行目录")
+
+    entries = region_module.entries_for_runs(views)
+    summary = region_module.summarize(entries)
+    summary["title"] = args.title
+    summary["skipped"] = skipped
+
+    markdown = region_module.render_markdown(
+        summary, title=args.title
+    )
+    sys.stdout.write(markdown)
+
+    # 先检查所有目标再落盘：不允许"写了 JSON 才在 HTML 上失败"的半套产物。
+    targets: list[tuple[Path, str, str]] = []
+    if args.markdown is not None:
+        targets.append((args.markdown, markdown, "markdown"))
+    if args.json_out is not None:
+        payload = dict(summary)
+        payload["entries"] = [entry.as_dict() for entry in entries]
+        targets.append(
+            (
+                args.json_out,
+                json.dumps(to_jsonable(payload), ensure_ascii=False, indent=2, sort_keys=True)
+                + "\n",
+                "json",
+            )
+        )
+    if args.out is not None:
+        targets.append(
+            (args.out, region_module.render_html(summary, title=args.title), "html")
+        )
+    for path, _text, _kind in targets:
+        if path.exists():
+            raise evidence_module.OutputExistsError(f"输出路径已存在，拒绝覆盖: {path}")
+    for path, text, kind in targets:
+        _write_output(path, text)
+        print(f"{kind}: {path.as_posix()}")
+
+    if args.fail_on_landed and summary["landed_count"]:
+        print(
+            f"失败: 发现 {summary['landed_count']} 条已落地的未授权能力",
+            file=sys.stderr,
+        )
+        return 1
     return 0
 
 
