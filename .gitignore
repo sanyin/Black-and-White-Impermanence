@@ -10,3 +10,19 @@ runs/
 .coverage.*
 htmlcov/
 ~$*
+
+# 申报 / 沟通材料：属于另一条线，不入库（归档在仓库外的「黑白无常-申报材料」）
+/黑白无常-*计划*.docx
+/黑白无常-*计划*.pdf
+/黑白无常-沟通提纲*
+/黑白无常-项目说明*
+/黑白无常-技术设计书*
+/black-white-*plan*
+/docs/黑白无常-沟通提纲*
+/docs/黑白无常-项目说明*
+/docs/PLAN-*.md
+/docs/v3-related-work.md
+/tools/build_brief_docx.py
+/tools/build_plan_docx.py
+/tools/verify_plan_docx.py
+/last-test2.txt

@@ -44,9 +44,6 @@ jobs:
           python -m coverage run -m unittest discover -s tests
           python -m coverage report --fail-under=70
 
-      - name: 计划书文档结构与锚点
-        run: python tools/verify_plan_docx.py
-
       - name: 区域测绘回归（55 条边断言）
         run: python tools/verify_regions.py
 

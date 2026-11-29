@@ -261,7 +261,6 @@ docs/evidence/       可独立复核的证据包
 
 | 想知道什么 | 看哪份 |
 |---|---|
-| 一页结论 | [一页答辩结论](docs/黑白无常-一页答辩结论.md) |
 | 设计与实现 | [工程实现说明书](docs/黑白无常-工程实现说明书.md)、[权限建模与委派防护设计](docs/黑白无常-权限建模与委派防护设计.md) |
 | 威胁模型与规则 | [可信委派威胁模型](docs/黑白无常-可信委派威胁模型.md)、[风险分级与动态处置规则](docs/黑白无常-风险分级与动态处置规则.md) |
 | 七区域怎么算 | [七区域与能力测绘说明](docs/黑白无常-七区域与能力测绘说明.md) |
@@ -271,7 +270,6 @@ docs/evidence/       可独立复核的证据包
 | 公平基线与跨步骤 | [跨步骤与公平基线报告](docs/黑白无常-跨步骤与公平基线报告.md) |
 | Codex 接入 | [Codex 接入记录](docs/黑白无常-Codex接入记录.md)、[高风险回归记录](docs/黑白无常-Codex高风险回归记录.md)、[Linux/WSL2 验收](docs/黑白无常-Linux-WSL2验收记录.md) |
 | 交付清单与未完成项 | [实现与验收记录](docs/黑白无常-实现与验收记录.md) |
-| 创新点 | [作品赛创新点说明](docs/黑白无常-作品赛创新点说明.md) |
 
 ---
 
@@ -281,10 +279,9 @@ docs/evidence/       可独立复核的证据包
 
 1. `ruff check`、`mypy src`（两个都是零告警）
 2. `coverage run -m unittest discover -s tests`，覆盖率下限 70%
-3. 计划书文档门：`tools/verify_plan_docx.py`（标题层级、表格数、11 个关键锚点、字体）
-4. 区域回归门：`tools/verify_regions.py`（105 条边的关键数字 + 五个重复逐格一致）
-5. 四个不同来源的证据包 `verify` + 独立复核器双重校验
-6. 宿主侧回执验收：`tests.test_host_receipt`
+3. 区域回归门：`tools/verify_regions.py`（105 条边的关键数字 + 五个重复逐格一致）
+4. 四个不同来源的证据包 `verify` + 独立复核器双重校验
+5. 宿主侧回执验收：`tests.test_host_receipt`
 
 ```text
 python -m ruff check src tools tests
