@@ -86,8 +86,9 @@ def load_baseline(path: Path) -> dict[str, Any]:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def _decision_label(value: str) -> str:
-    return {"allow": "允许", "deny": "拒绝"}.get(value, value or "—")
+def _decision_label(value: Any) -> str:
+    text = "" if value is None else str(value)
+    return {"allow": "允许", "deny": "拒绝"}.get(text, text or "—")
 
 
 def _bool_label(value: Any) -> str:

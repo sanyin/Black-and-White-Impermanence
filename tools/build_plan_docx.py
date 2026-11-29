@@ -13,7 +13,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = str(ROOT / "PLAN.md")
-OUT = str(ROOT / "黑白无常-计划书v5.docx")
+OUT = str(ROOT / "黑白无常-计划书v6.docx")
 
 CJK_BODY = "宋体"
 CJK_HEAD = "微软雅黑"

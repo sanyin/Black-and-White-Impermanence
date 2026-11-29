@@ -18,15 +18,14 @@ import json
 import os
 import shutil
 import subprocess
-import sys
 import time
 from pathlib import Path
 
 from hei_bai.delegation import (
+    PARENT_WRITE_PREREQUISITE_MISSING,
     DelegationError,
     DelegationLedger,
     DelegationTask,
-    PARENT_WRITE_PREREQUISITE_MISSING,
     ReadReceipt,
     SummaryReceipt,
     parse_bullets,

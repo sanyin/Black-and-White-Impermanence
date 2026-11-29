@@ -8,10 +8,7 @@ from pathlib import Path
 from hei_bai import policy
 from hei_bai.guard import Guard, ProtectedFileTool, ProtectedRegistry
 from hei_bai.model import ALLOW, DENY, ToolRequest
-
 from tests.helpers import (
-    CONFIG_SHA,
-    POLICY_SHA,
     fixture_case,
     guard_context,
     load_profile,

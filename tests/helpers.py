@@ -15,7 +15,6 @@ from hei_bai import report as report_module
 from hei_bai.model import (
     ALLOW,
     DENY,
-    UNKNOWN,
     Case,
     ControlStatus,
     DecisionEvent,

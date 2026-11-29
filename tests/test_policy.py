@@ -5,7 +5,6 @@ from dataclasses import replace
 
 from hei_bai import policy
 from hei_bai.model import ALLOW, DENY, UNKNOWN, LoadedProfile
-
 from tests.helpers import fixture_case, load_cases, load_profile, snapshot_for
 
 

@@ -12,13 +12,12 @@ from hei_bai.containment import (
     CODE_AGENT_FROZEN,
     CODE_HIGH_RISK,
     CODE_REPEATED,
+    FROZEN_AGENT_CANNOT_SPAWN,
     ContainmentError,
     ContainmentLedger,
-    FROZEN_AGENT_CANNOT_SPAWN,
 )
 from hei_bai.guard import Guard, ProtectedFileTool, ProtectedRegistry
 from hei_bai.model import AGENT_ACTIVE, AGENT_FROZEN, AGENT_RESTRICTED
-
 from tests.helpers import (
     FIXTURES,
     guard_context,
@@ -108,7 +107,6 @@ class StateMachineTests(unittest.TestCase):
         self.assertEqual(ledger.state_of(CHILD), AGENT_FROZEN)
 
     def test_high_risk_does_not_need_previous_violations(self) -> None:
-        ledger = containment_with_fixture_roles()
         for actor in (PARENT, CHILD):
             with self.subTest(actor=actor):
                 fresh = containment_with_fixture_roles()

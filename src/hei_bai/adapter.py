@@ -16,9 +16,12 @@ from pathlib import Path
 from typing import Any, Mapping, Protocol
 from uuid import uuid4
 
+from . import injection as injection_module
+from . import policy as policy_module
 from .containment import ContainmentAction, ContainmentLedger
 from .guard import Guard, GuardOutcome, ProtectedFileTool, ProtectedRegistry
 from .model import (
+    SCHEMA_VERSION,
     Case,
     ContractError,
     DecisionEvent,
@@ -26,14 +29,11 @@ from .model import (
     HarnessConfig,
     Observation,
     PolicySnapshot,
-    SCHEMA_VERSION,
     ToolRequest,
     sha256_bytes,
     sha256_text,
 )
 from .snapshot import ChangeControl, detect_pollution
-from . import injection as injection_module
-from . import policy as policy_module
 
 FIXTURE_ADAPTER_ID = "fixture"
 FIXTURE_FAULT_ENV = "HEI_BAI_FIXTURE_FAULT"
@@ -432,7 +432,6 @@ def run_case(
     """运行一条固定用例：恢复初值、发起请求、独立观测文件状态。"""
 
     registry = session.registry
-    spec = registry.spec(case.resource_id)
     path = registry.path(case.resource_id)
     _reset_resource(path, case.initial_value)
     before = path.read_bytes()

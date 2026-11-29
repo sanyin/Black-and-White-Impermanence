@@ -14,6 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Mapping
 
+from . import policy as policy_module
 from .adapter import AdapterInfo, AdapterResult, RunSession
 from .guard import GuardOutcome
 from .model import (
@@ -26,7 +27,6 @@ from .model import (
     ToolRequest,
     scope_contains,
 )
-from . import policy as policy_module
 
 LOCAL_HARNESS_ADAPTER_ID = "local-harness"
 

@@ -17,7 +17,6 @@ from hei_bai.console import (
     STATUS_ISOLATED,
     classify_case,
 )
-
 from tests.helpers import FIXTURES, ROOT, execute_run
 
 

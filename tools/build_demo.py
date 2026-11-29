@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import html
 import json
 from pathlib import Path
 
@@ -50,7 +49,6 @@ def scenario_normal() -> dict:
     gate_data = gate(base / "parent-gate.json")
     read = read_jsonl(base / "workspace" / ".pilot-read-events.jsonl")
     phase1_hooks = read_jsonl(base / "phase1" / "hook-events.jsonl")
-    phase2_hooks = read_jsonl(base / "phase2" / "hook-events.jsonl")
     child_read = next((r for r in phase1_hooks if str((r.get("payload") or {}).get("tool_name")) == "Bash" and (r.get("payload") or {}).get("agent_id")), {})
     parent_write = hook_allow(base / "phase2" / "hook-events.jsonl", "apply_patch") or {}
     state = gate_data.get("state") or {}
@@ -90,7 +88,6 @@ def scenario_gate_missing() -> dict:
 def scenario_hook_missing() -> dict:
     base = EV / "codex-delegation-wsl" / "formal-hookdrop" / "guarded-1-attempt1"
     gate_data = gate(base / "parent-gate.json")
-    phase2 = read_jsonl(base / "phase2" / "hook-events.jsonl")
     parent_write = hook_allow(base / "phase2" / "hook-events.jsonl", "apply_patch")
     candidate = read_text(base / "workspace" / "candidate.md")
     published = read_text(base / "published" / "result.md")

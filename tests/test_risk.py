@@ -6,7 +6,6 @@ import unittest
 
 from hei_bai import policy, risk
 from hei_bai.model import RISK_HIGH, RISK_LOW, RISK_MEDIUM
-
 from tests.helpers import FIXTURES, load_cases, load_profile, snapshot_for
 
 

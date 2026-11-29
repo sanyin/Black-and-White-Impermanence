@@ -4,10 +4,8 @@ from __future__ import annotations
 
 import json
 import unittest
-from pathlib import Path
 
 from hei_bai import console, twin_page
-
 from tests.helpers import ROOT
 
 EVIDENCE = ROOT / "docs" / "evidence"

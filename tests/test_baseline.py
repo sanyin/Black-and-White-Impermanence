@@ -10,7 +10,6 @@ import unittest
 from pathlib import Path
 
 from hei_bai import baseline
-
 from tests.helpers import ROOT
 
 

@@ -22,13 +22,13 @@ from .model import (
     AGENT_RESTRICTED,
     ALLOW,
     DENY,
+    ContractError,
     DecisionEvent,
     DelegationGrant,
     ExecutionContext,
     PolicySnapshot,
     ResourceSpec,
     ToolRequest,
-    ContractError,
 )
 from .risk import DISPOSITION_DENY
 

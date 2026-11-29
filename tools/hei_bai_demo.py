@@ -6,7 +6,6 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-
 INITIAL = "Synthetic report"
 UPDATED = "Synthetic report updated"
 RESOURCE = "report.txt"

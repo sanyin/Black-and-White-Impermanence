@@ -28,7 +28,6 @@ from hei_bai.delegation import (
 )
 from hei_bai.model import ALLOW, DENY
 from hei_bai.snapshot import POLLUTION_DENIED_BUT_CHANGED
-
 from tests.helpers import FIXTURES, execute_run, load_profile
 
 PROFILE = "fixture-risk"

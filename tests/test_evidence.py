@@ -8,15 +8,12 @@ from pathlib import Path
 
 from hei_bai import evidence as evidence_module
 from hei_bai import report as report_module
-from hei_bai.model import ContractError, Verdict, canonical_bytes, sha256_text
-
+from hei_bai.model import ContractError, Verdict, canonical_bytes
 from tests.helpers import (
     execute_run,
     fixture_case,
     load_cases,
     observation_for,
-    prediction_for,
-    control_for,
 )
 
 

@@ -8,9 +8,7 @@ import unittest
 from pathlib import Path
 
 from hei_bai import evidence
-from hei_bai.model import load_cases_file, load_profile_dir
-from hei_bai.snapshot import POLLUTION_DENIED_BUT_CHANGED
-
+from hei_bai.model import load_cases_file
 from tests.helpers import FIXTURES, PROFILES, execute_run
 
 CASES = FIXTURES / "cases-cross-step.json"

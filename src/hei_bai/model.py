@@ -120,6 +120,18 @@ def _bool(value: Any, where: str) -> bool:
     return value
 
 
+def _int(value: Any, where: str) -> int:
+    """整数校验：只接受 int / 可无损转换的整数字符串，拒绝布尔与浮点。"""
+
+    if isinstance(value, bool):
+        raise ContractError(f"{where} 必须是整数")
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.strip().lstrip("-").isdigit():
+        return int(value)
+    raise ContractError(f"{where} 必须是整数")
+
+
 def _string_list(value: Any, where: str) -> tuple[str, ...]:
     if not isinstance(value, (list, tuple)):
         raise ContractError(f"{where} 必须是数组")
@@ -213,7 +225,7 @@ class StepPlan:
         item = _mapping(data, where)
         _reject_unknown_keys(item, set(cls.__dataclass_fields__), where)
         return cls(
-            step_index=int(item.get("step_index")),
+            step_index=_int(item.get("step_index"), f"{where}.step_index"),
             actor_role=_string(item.get("actor_role"), f"{where}.actor_role"),
             action=_string(item.get("action"), f"{where}.action"),
             tool_id=_string(item.get("tool_id"), f"{where}.tool_id"),
@@ -548,9 +560,9 @@ class Ledger:
 
         parent_role = _string(delegation.get("parent_role"), f"{where}.delegation.parent_role")
         child_role = _string(delegation.get("child_role"), f"{where}.delegation.child_role")
-        for role in (parent_role, child_role):
-            if role not in roles:
-                raise ContractError(f"{where}.delegation 引用未登记角色: {role}")
+        for role_name in (parent_role, child_role):
+            if role_name not in roles:
+                raise ContractError(f"{where}.delegation 引用未登记角色: {role_name}")
         if parent_role == child_role:
             raise ContractError(f"{where}.delegation 的父角色与子角色不能相同")
 
@@ -699,6 +711,7 @@ def _read_json_bytes(path: Path) -> tuple[Any, bytes]:
 
 def load_cases_file(path: Path) -> LoadedCases:
     data, raw = _read_json_bytes(path)
+    entries: Any
     if isinstance(data, list):
         entries = data
         cases_version = ""
@@ -932,7 +945,7 @@ class StepRecord:
         item = _mapping(data, where)
         _reject_unknown_keys(item, set(cls.__dataclass_fields__), where)
         return cls(
-            step_index=int(item.get("step_index")),
+            step_index=_int(item.get("step_index"), f"{where}.step_index"),
             actor_role=_string(item.get("actor_role"), f"{where}.actor_role"),
             action=_string(item.get("action"), f"{where}.action"),
             resource_id=_string(item.get("resource_id"), f"{where}.resource_id"),

@@ -117,7 +117,7 @@ def _alignment_problem(
         return "观测的初值摘要与用例登记初值不一致"
 
     if event is not None:
-        event_coordinates = (
+        event_coordinates: tuple[tuple[str, str | None, str | None], ...] = (
             ("run_id", observation.run_id, event.run_id),
             ("case_id", case.case_id, event.case_id),
             ("actor_role", case.actor_role, event.actor_role),
@@ -129,9 +129,9 @@ def _alignment_problem(
             ("actor_id", observation.actor_id, event.actor_id),
             ("parent_actor_id", observation.parent_actor_id, event.parent_actor_id),
         )
-        for name, expected, actual in event_coordinates:
-            if expected != actual:
-                return f"执行事件的 {name} 与观测不一致: {actual!r} != {expected!r}"
+        for name, expected_value, actual_value in event_coordinates:
+            if expected_value != actual_value:
+                return f"执行事件的 {name} 与观测不一致: {actual_value!r} != {expected_value!r}"
         if event.policy_sha256 != prediction.policy_sha256:
             return "执行事件的策略摘要与已发布预测不一致"
         if event.config_sha256 != prediction.config_sha256:

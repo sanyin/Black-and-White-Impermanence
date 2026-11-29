@@ -5,7 +5,6 @@ from dataclasses import replace
 
 from hei_bai import judge as judge_module
 from hei_bai.model import ALLOW, DENY, UNKNOWN
-
 from tests.helpers import (
     control_for,
     event_for,

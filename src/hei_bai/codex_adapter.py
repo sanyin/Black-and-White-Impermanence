@@ -27,9 +27,9 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 from uuid import uuid4
 
+from . import policy as policy_module
 from .adapter import AdapterInfo, AdapterResult, RunSession
 from .model import Case, ContractError, DecisionEvent, sha256_text
-from . import policy as policy_module
 
 EXPECTED_VERSION_PREFIX = "codex-cli 0.171.0-alpha.13"
 CODEX_ADAPTER_ID = "codex"

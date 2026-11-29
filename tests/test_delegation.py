@@ -4,10 +4,10 @@ import hashlib
 import unittest
 
 from hei_bai.delegation import (
+    PARENT_WRITE_PREREQUISITE_MISSING,
     DelegationError,
     DelegationLedger,
     DelegationTask,
-    PARENT_WRITE_PREREQUISITE_MISSING,
     ReadReceipt,
     SummaryReceipt,
     parse_bullets,

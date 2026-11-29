@@ -5,7 +5,7 @@ import subprocess
 import sys
 import unittest
 
-from tests.helpers import ROOT, SRC
+from tests.helpers import ROOT
 
 
 class LegacyDemoTests(unittest.TestCase):

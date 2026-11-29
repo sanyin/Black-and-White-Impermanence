@@ -8,7 +8,6 @@ from pathlib import Path
 from hei_bai import evidence as evidence_module
 from hei_bai.harness_adapter import normalize_host_event
 from hei_bai.model import ContractError, load_profile_dir
-
 from tests.helpers import PROFILES, execute_run
 
 

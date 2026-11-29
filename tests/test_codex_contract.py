@@ -15,7 +15,6 @@ from hei_bai.codex_adapter import (
     _select_child,
 )
 from hei_bai.codex_hook import decide
-
 from tests.helpers import FIXTURES, load_cases, load_profile
 
 

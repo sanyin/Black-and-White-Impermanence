@@ -24,9 +24,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
-from hei_bai import evidence  # noqa: E402
-from hei_bai.model import load_cases_file, load_profile_dir  # noqa: E402
 from tests.helpers import PROFILES, execute_run  # noqa: E402
+
+from hei_bai import evidence  # noqa: E402
+from hei_bai.model import load_cases_file  # noqa: E402
 
 BASELINES = {
     "B0": "baseline-native",
