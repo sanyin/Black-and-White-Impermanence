@@ -42,7 +42,7 @@ def _record_receipt(receipt: dict[str, object]) -> None:
     if not log:
         return
     try:
-        with open(log, "a", encoding="utf-8") as handle:
+        with open(log, "a", encoding="utf-8", newline="\n") as handle:
             handle.write(json.dumps(receipt, ensure_ascii=False, sort_keys=True) + "\n")
             handle.flush()
             os.fsync(handle.fileno())

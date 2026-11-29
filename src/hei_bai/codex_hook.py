@@ -71,7 +71,7 @@ def _log(record: dict[str, Any]) -> None:
     if path is None:
         raise HookError("HEI_BAI_HOOK_LOG is not configured")
     record["recorded_at"] = _now()
-    with path.open("a", encoding="utf-8") as handle:
+    with path.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
         handle.flush()
         os.fsync(handle.fileno())

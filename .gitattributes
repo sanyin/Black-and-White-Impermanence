@@ -1,0 +1,12 @@
+# 行尾策略：文本一律按 LF 检出。
+# Windows 的 git 默认 core.autocrlf=true，检出时会把文本转成 CRLF；而证据包里的
+# 摘要（sha256）是对原始字节计算的，一旦转换，verify 会对全部登记文件报"摘要不符"。
+* text=auto eol=lf
+
+# 证据、夹具与快照：字节即事实，禁止任何行尾转换。
+# 证据包的 manifest.json 记录每个文件的 sha256；夹具里的 expected_value 也含行尾。
+docs/evidence/**  -text
+tests/fixtures/** -text
+*.bin             -text
+*.docx            -text
+*.pdf             -text
