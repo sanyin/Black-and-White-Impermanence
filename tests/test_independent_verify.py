@@ -161,6 +161,26 @@ class IndependentVerifyTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
         self.assertIn("pins=caller", result.stdout)
 
+    def test_external_manifest_pin_detects_rewritten_manifest(self) -> None:
+        manifest = self.run_dir / "manifest.json"
+        original = manifest.read_bytes()
+        pin = hashlib.sha256(original).hexdigest()
+        args = ("--expect-manifest-sha256", pin, "--json")
+
+        result = run_tool(self.run_dir, *args)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(json.loads(result.stdout)["ok"])
+
+        manifest.write_bytes(original + b"\n")
+        result = run_tool(self.run_dir)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        result = run_tool(self.run_dir, *args)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(
+            [(check["name"], check["ok"]) for check in json.loads(result.stdout)["checks"]],
+            [("manifest.pinned", False)],
+        )
+
     def test_wrong_external_pin_fails(self) -> None:
         bogus = "f" * 64
         result = run_tool(self.run_dir, "--expect-contract-sha256", bogus)

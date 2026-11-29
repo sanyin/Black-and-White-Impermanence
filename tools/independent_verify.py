@@ -8,12 +8,12 @@
 1. **只用 Python 标准库**，不 import `hei_bai` 的任何东西；
 2. **只读**：不改、不补、不猜测；任何无法确认的地方报"无法确认"，不报"通过"。
 
-它复算的是"包是否自洽、契约是否被换过"，不是"运行是否真实发生"。真实性由
-平台侧记录与独立观测共同支撑，这个工具不假装能证明它。
+它检查包内自洽性，也支持用包外摘要校验契约和运行清单。运行真实性仍由平台侧记录与独立观测共同支撑。
 
 用法::
 
-    python tools/independent_verify.py <运行目录> [--expect-contract-sha256 HEX] [--json]
+    python tools/independent_verify.py <运行目录> [--expect-contract-sha256 HEX]
+        [--expect-manifest-sha256 HEX] [--json]
 """
 
 from __future__ import annotations
@@ -106,7 +106,12 @@ def scan_files(root: Path) -> dict[str, dict[str, Any]]:
     return actual
 
 
-def verify(root: Path, expect_contract: str | None = None) -> Report:
+def verify(
+    root: Path,
+    expect_contract: str | None = None,
+    *,
+    expect_manifest: str | None = None,
+) -> Report:
     report = Report()
     root = root.resolve()
 
@@ -116,9 +121,30 @@ def verify(root: Path, expect_contract: str | None = None) -> Report:
         report.problem(f"缺少 {MANIFEST}")
         return report
     try:
-        manifest = read_json(manifest_path)
-    except (OSError, json.JSONDecodeError, UnicodeDecodeError) as error:
+        manifest_bytes = manifest_path.read_bytes()
+    except OSError as error:
+        report.check("manifest.read", False, str(error))
+        return report
+    if expect_manifest is not None:
+        normalized = expect_manifest.strip().lower()
+        if not _DIGEST.fullmatch(normalized):
+            report.check("manifest.pin_format", False, "期望 64 位十六进制摘要")
+            return report
+        actual_manifest = sha256_bytes(manifest_bytes)
+        if not report.check(
+            "manifest.pinned",
+            actual_manifest == normalized,
+            f"实际 {actual_manifest}，期望 {normalized}",
+        ):
+            return report
+
+    try:
+        manifest = json.loads(manifest_bytes.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
         report.check("manifest.parse", False, str(error))
+        return report
+    if not isinstance(manifest, dict):
+        report.check("manifest.parse", False, "清单应为 JSON 对象")
         return report
     report.check("manifest.parse", True, f"run_id={manifest.get('run_id')}")
 
@@ -340,13 +366,19 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="外部钉住的契约摘要；64 位十六进制",
     )
+    parser.add_argument(
+        "--expect-manifest-sha256",
+        help="由调用方从包外取得的 manifest.json 原始字节 SHA-256",
+    )
     parser.add_argument("--json", action="store_true", help="以 JSON 输出")
     args = parser.parse_args(argv)
 
     if not args.run.is_dir():
         print(f"不是目录: {args.run}", file=sys.stderr)
         return 2
-    report = verify(args.run, args.expect_contract_sha256)
+    report = verify(
+        args.run, args.expect_contract_sha256, expect_manifest=args.expect_manifest_sha256
+    )
     if args.json:
         sys.stdout.write(
             json.dumps(report.as_dict(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
