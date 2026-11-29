@@ -18,6 +18,7 @@ from . import baseline as baseline_module
 from . import console as console_module
 from . import console_page as console_page_module
 from . import evidence as evidence_module
+from . import twin_page as twin_page_module
 from . import judge as judge_module
 from . import policy as policy_module
 from . import report as report_module
@@ -119,6 +120,16 @@ def _build_parser() -> argparse.ArgumentParser:
     baseline.add_argument("--out", type=Path, required=True, help="新的 HTML 路径")
     baseline.add_argument("--title", default="黑白无常 · 基线对照")
     baseline.set_defaults(func=_cmd_baseline)
+
+    twin = subparsers.add_parser(
+        "twin", help="生成可交互的 3D 数字孪生架构页（离线单文件）"
+    )
+    twin.add_argument(
+        "--run", action="append", default=[], required=True, type=Path, help="运行目录，可重复"
+    )
+    twin.add_argument("--out", type=Path, required=True, help="新的 HTML 路径")
+    twin.add_argument("--title", default="黑白无常 · 因果司数字孪生")
+    twin.set_defaults(func=_cmd_twin)
 
     return parser
 
@@ -463,6 +474,33 @@ def _cmd_baseline(args: argparse.Namespace) -> int:
             f"前置拒绝={summary.get('high_risk_pre_tool_denial_rate', 0):.0%} "
             f"污染={summary.get('result_contamination_rate', 0):.0%}"
         )
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# twin
+# ---------------------------------------------------------------------------
+
+
+def _cmd_twin(args: argparse.Namespace) -> int:
+    runs = list(args.run)
+    for path in runs:
+        if not path.is_dir():
+            raise ContractError(f"不是目录: {path}")
+        if not (path / "manifest.json").is_file():
+            print(
+                f"警告: {path} 缺少 manifest.json，孪生页会把它标为“无法验证”",
+                file=sys.stderr,
+            )
+    output: Path = args.out
+    if output.exists():
+        raise evidence_module.OutputExistsError(f"输出路径已存在，拒绝覆盖: {output}")
+    dataset = console_module.build_dataset(runs, title=args.title)
+    html_text = twin_page_module.render_twin(dataset, title=args.title)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(html_text, encoding="utf-8", newline="\n")
+    print(f"twin: {output.as_posix()}")
+    print(f"runs: {len(dataset['runs'])} · buildings: 10")
     return 0
 
 

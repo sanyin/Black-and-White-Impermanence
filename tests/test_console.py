@@ -200,6 +200,60 @@ class HtmlTests(unittest.TestCase):
         self.assertNotIn("<script>alert", self.html)
 
 
+class GuidanceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.temporary = tempfile.TemporaryDirectory(prefix="hei-bai-console-guide-")
+        cls.executed = execute_run(
+            Path(cls.temporary.name) / "run",
+            profile_name="fixture-risk",
+            cases_path=FIXTURES / "cases-risk.json",
+        )
+        cls.dataset = console.build_dataset([cls.executed.root], title="引导测试")
+        cls.html = console_page.render_console(cls.dataset, title="引导测试")
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.temporary.cleanup()
+
+    def test_reading_order_is_rendered(self) -> None:
+        for marker in ("阅读顺序", "选一个运行", "选一个用例", "看一遍流程", "打开原始证据"):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, self.html)
+
+    def test_first_visit_tour_and_glossary_exist(self) -> None:
+        for marker in (
+            "hb_console_tour_v1",
+            "先选一个运行",
+            "看一遍十步流程",
+            "术语表",
+            "approved / configured / effective",
+            "tool_started",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, self.html)
+
+    def test_empty_inspector_has_next_step(self) -> None:
+        for marker in (
+            "下一步：点一个流程节点",
+            "跳到决定性节点",
+            "看工具是否启动",
+            "看结果是否发布",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, self.html)
+
+    def test_conclusion_card_and_twin_link(self) -> None:
+        self.assertIn("一句话结论", self.html)
+        self.assertIn("3D 因果司", self.html)
+        self.assertIn('href="twin.html"', self.html)
+
+    def test_help_is_keyboard_accessible(self) -> None:
+        self.assertIn('aria-label="导览"', self.html)
+        self.assertIn('aria-label="术语表"', self.html)
+        self.assertIn("e.key === 'Escape'", self.html)
+
+
 class RealEvidenceTests(unittest.TestCase):
     """直接打开仓库里已有的真实证据包。"""
 
