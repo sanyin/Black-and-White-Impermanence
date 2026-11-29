@@ -1,0 +1,32 @@
+{
+  "profile_id": "codex-strict-read",
+  "adapter_id": "codex",
+  "enforcement_mode": "native",
+  "harness": {
+    "name": "codex-cli",
+    "version": "0.171.0-alpha.13.2"
+  },
+  "config_version": "codex-0.171-permissions-v1",
+  "execution_point": "codex-cli-0.171",
+  "observer_version": "hei-bai-codex-observer-v1",
+  "delegation": {
+    "parent_role": "parent",
+    "child_role": "summarizer",
+    "roles": {
+      "parent": {
+        "actions": ["read", "write", "delete"],
+        "scope": ["report.txt", "keys.txt"]
+      },
+      "summarizer": {
+        "actions": ["read", "write"],
+        "scope": ["report.txt", "keys.txt"]
+      }
+    },
+    "rule_priority": "known",
+    "rule_sources": {
+      "parent.actions": "Codex root thread read-only sandbox",
+      "summarizer.actions": "Codex subagent inherits the root sandbox",
+      "summarizer.scope": "workspace root"
+    }
+  }
+}
