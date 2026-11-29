@@ -26,6 +26,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
+# Windows 的 stdout 被重定向到管道时默认不是 UTF-8（GitHub Actions 的 Windows
+# runner 就是这种情况），打印中文会直接抛 UnicodeEncodeError。这里自己兜底。
+for _stream in (sys.stdout, sys.stderr):
+    _reconfigure = getattr(_stream, "reconfigure", None)
+    if _reconfigure is not None:
+        _reconfigure(encoding="utf-8", errors="replace")
+
 MANIFEST = "manifest.json"
 _DIGEST = re.compile(r"^[0-9a-f]{64}$")
 

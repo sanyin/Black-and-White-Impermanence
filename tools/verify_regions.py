@@ -11,6 +11,13 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+# Windows 的 stdout 被重定向到管道时默认不是 UTF-8（GitHub Actions 的 Windows
+# runner 就是这种情况），打印中文会直接抛 UnicodeEncodeError。这里自己兜底。
+for _stream in (sys.stdout, sys.stderr):
+    _reconfigure = getattr(_stream, "reconfigure", None)
+    if _reconfigure is not None:
+        _reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
