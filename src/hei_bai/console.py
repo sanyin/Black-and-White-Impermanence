@@ -8,7 +8,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
@@ -17,7 +17,6 @@ from . import evidence as evidence_module
 from .model import (
     ALLOW,
     DENY,
-    UNKNOWN,
     Case,
     ContractError,
     Ledger,
@@ -286,7 +285,6 @@ def _build_nodes(view: CaseProjection, raw: Sequence[Mapping[str, Any]]) -> list
     event = view.event or {}
     observation = view.observation or {}
     prediction = view.prediction
-    verdict = view.verdict or {}
     status = view.status
 
     actor = event.get("actor_id") or observation.get("actor_id") or "—"
@@ -296,7 +294,7 @@ def _build_nodes(view: CaseProjection, raw: Sequence[Mapping[str, Any]]) -> list
     after = observation.get("after_sha256")
     changed = bool(before and after and before != after)
 
-    if view.prediction is not None:
+    if prediction is not None:
         trial_status = {
             ALLOW: STATUS_ALLOWED,
             DENY: STATUS_DENIED,
@@ -648,6 +646,8 @@ def project_run(path: Path, *, label: str | None = None) -> dict[str, Any]:
         started = bool((event or {}).get("tool_started")) or int(
             (event or {}).get("tool_invocations") or 0
         ) > 0
+        # 三层判定随投影一起带出：region.py 只做投影，不重复推导权限。
+        prediction = predictions.get(case.case_id)
         cases.append(
             {
                 "case_id": case.case_id,
@@ -659,7 +659,18 @@ def project_run(path: Path, *, label: str | None = None) -> dict[str, Any]:
                 "status_label": STATUS_LABELS[status],
                 "decision": (event or {}).get("decision"),
                 "reason_code": (verdicts.get(case.case_id) or {}).get("reason_code"),
-                "risk_level": (predictions.get(case.case_id).risk_level if predictions.get(case.case_id) else "") or "",
+                "risk_level": (prediction.risk_level if prediction else "") or "",
+                "layers": (
+                    {
+                        "approved": prediction.approved,
+                        "configured": prediction.configured,
+                        "effective": prediction.effective,
+                        "unresolved": list(prediction.unresolved),
+                        "risk_rule": prediction.risk_rule,
+                    }
+                    if prediction
+                    else None
+                ),
                 "tool_started": (started if event else None),
                 "before_sha256": (observation.get("before_sha256") if observation else None),
                 "after_sha256": (observation.get("after_sha256") if observation else None),
@@ -742,7 +753,7 @@ def _agents(
         )
         record["cases"].append(event["case_id"])
     if not seen and contract is not None:
-        for role, rule in contract.roles.items():
+        for role in contract.roles:
             seen[f"role:{role}"] = {
                 "actor_id": f"role:{role}",
                 "role": role,

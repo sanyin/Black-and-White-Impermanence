@@ -7,6 +7,7 @@
 | `index.html` | 单文件证据控制台；双击打开，无网络、无外部依赖 |
 | `twin.html` | 3D 因果司数字孪生：拖拽环视、点建筑看证据、播放行为链 |
 | `baseline.html` | 三组公平基线对照页（行为链 / 三组卡片 / 增量结论） |
+| `regions.html` | 七区域测绘页（KPI / 每组堆叠分布 / 区域口径 / 已落地清单） |
 | `README.md` | 本说明 |
 | `demo-script.md` | 现场演示脚本 |
 | `shot-normal.png` | 正常委派（T01 子读取 / T02 父写入） |
